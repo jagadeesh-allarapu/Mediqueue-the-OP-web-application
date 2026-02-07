@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Auction Game 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .teams-sidebar {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .team-card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .team-card.selected {
+            border: 3px solid #667eea;
+        }
+
+        .team-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .team-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 14px;
+        }
+
+        .team-info {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .team-info div {
+            margin: 3px 0;
+        }
+
+        .auction-area {
+            background: white;
+        }
+
+        .player-showcase {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .player-showcase h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .player-details {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+
+        .bidding-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .current-bid {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .current-bid h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .bid-amount {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .bid-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-bid {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-rtm {
+            background: #f5576c;
+            color: white;
+        }
+
+        .btn-pass {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-sold {
+            background: #28a745;
+            color: white;
+            font-size: 1.3em;
+            padding: 20px 40px;
+        }
+
+        .auction-log {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .auction-log h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .log-entry {
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            background: #f8f9fa;
+            font-size: 0.9em;
+        }
+
+        .log-entry.sold {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+
+        .log-entry.bid {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .modal-content h2 {
+            color: #f5576c;
+            margin-bottom: 20px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .squad-list {
+            margin-top: 10px;
+            font-size: 11px;
+            color: #444;
+        }
+
+        .squad-list div {
+            padding: 3px 0;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 100px 40px;
+        }
+
+        .start-screen h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .start-screen .btn {
+            font-size: 1.5em;
+            padding: 20px 50px;
+        }
+
+        .bidding-status {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .bidding-status.active {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .bidding-status.waiting {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏏 IPL Auction 2025 🏏</h1>
+            <p>Build your dream team with ₹135 Crore purse and 3 RTM cards</p>
+        </div>
+
+        <div class="main-content">
+            <div class="teams-sidebar" id="teamsSidebar">
+                <!-- Teams will be populated here -->
+            </div>
+
+            <div class="auction-area">
+                <div id="startScreen" class="start-screen">
+                    <h2>Welcome to IPL Auction 2025!</h2>
+                    <p style="margin-bottom: 30px; color: #666;">Select your team from the sidebar and start bidding</p>
+                    <button class="btn btn-bid" onclick="startAuction()">Start Auction</button>
+                </div>
+
+                <div id="auctionScreen" style="display: none;">
+                    <div class="player-showcase" id="playerShowcase">
+                        <!-- Player details will be shown here -->
+                    </div>
+
+                    <div class="bidding-section">
+                        <div class="current-bid">
+                            <h3>Current Bid</h3>
+                            <div class="bid-amount" id="currentBidAmount">₹0 Cr</div>
+                            <div id="currentBidder" style="margin-top: 10px; color: #666;"></div>
+                            <div id="biddingStatus" class="bidding-status"></div>
+                        </div>
+
+                        <div class="bid-buttons" id="bidButtons">
+                            <!-- Bid buttons will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="auction-log">
+                        <h3>Auction Log</h3>
+                        <div id="logEntries">
+                            <div class="log-entry">Auction started! Good luck to all teams.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="rtmModal">
+        <div class="modal-content">
+            <h2>RIGHT TO MATCH! 🎯</h2>
+            <p id="rtmMessage" style="font-size: 1.2em; margin: 20px 0;"></p>
+            <div class="modal-buttons">
+                <button class="btn btn-rtm" onclick="useRTM()">Use RTM</button>
+                <button class="btn btn-pass" onclick="declineRTM()">Pass</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- <script>
+        const teams = [
+            { name: 'Mumbai Indians', short: 'MI', color: '#004BA0' },
+            { name: 'Chennai Super Kings', short: 'CSK', color: '#FDB913' },
+            { name: 'Royal Challengers Bangalore', short: 'RCB', color: '#EC1C24' },
+            { name: 'Kolkata Knight Riders', short: 'KKR', color: '#3A225D' },
+            { name: 'Delhi Capitals', short: 'DC', color: '#282968' },
+            { name: 'Punjab Kings', short: 'PBKS', color: '#DD1F2D' },
+            { name: 'Rajasthan Royals', short: 'RR', color: '#EA1A85' },
+            { name: 'Sunrisers Hyderabad', short: 'SRH', color: '#FF822A' },
+            { name: 'Gujarat Titans', short: 'GT', color: '#1C2E4A' },
+            { name: 'Lucknow Super Giants', short: 'LSG', color: '#00B2FF' }
+        ];
+
+        const players = [
+            
+            { name: 'Rajat Patidar', role: 'Batsman', basePrice: 1, rating: 84 },
+{ name: 'Virat Kohli', role: 'Batsman', basePrice: 2, rating: 95 },
+{ name: 'Mayank Agarwal', role: 'Batsman', basePrice: 1.5, rating: 86 },
+
+{ name: 'Devdutt Padikkal', role: 'Batsman', basePrice: 1.5, rating: 71 },
+{ name: 'Ruturaj Gaikwad', role: 'Batsman', basePrice: 2, rating: 91 },
+{ name: 'Shivam Dube', role: 'Batsman', basePrice: 1.5, rating: 87 },
+{ name: 'Ajinkya Rahane', role: 'Batsman', basePrice: 1, rating: 72 },
+{ name: 'Sameer Rizvi', role: 'Batsman', basePrice: 1, rating: 65 },
+{ name: 'Rachin Ravindra', role: 'Batsman', basePrice: 1.5, rating: 75 },
+{ name: 'Rohit Sharma', role: 'Batsman', basePrice: 2, rating: 94 },
+{ name: 'Suryakumar Yadav', role: 'Batsman', basePrice: 2, rating: 93 },
+{ name: 'Tilak Varma', role: 'Batsman', basePrice: 1.5, rating: 76 },
+{ name: 'Dewald Brevis', role: 'Batsman', basePrice: 1.5, rating: 75 },
+{ name: 'Nehal Wadhera', role: 'Batsman', basePrice: 1, rating: 62 },
+
+{ name: 'Jonny Bairstow', role: 'Batsman', basePrice: 1.5, rating: 77 },
+{ name: 'Shashank Singh', role: 'Batsman', basePrice: 1, rating: 72 },
+{ name: 'Prabhsimran Singh', role: 'Batsman', basePrice: 1, rating: 71 },
+
+{ name: 'Ashutosh Sharma', role: 'Batsman', basePrice: 1, rating: 73 },
+{ name: 'Shreyas Iyer', role: 'Batsman', basePrice: 1.5, rating: 97 },
+{ name: 'Rahmanullah Gurbaz', role: 'Batsman', basePrice: 1.5, rating: 76 },
+{ name: 'Nitish Rana', role: 'Batsman', basePrice: 1.5, rating: 75 },
+{ name: 'Rinku Singh', role: 'Batsman', basePrice: 1.5, rating: 88 },
+{ name: 'Manish Pandey', role: 'Batsman', basePrice: 1, rating: 61 },
+{ name: 'KL Rahul', role: 'Batsman', basePrice: 2, rating: 90 },
+{ name: 'Nicholas Pooran', role: 'Batsman', basePrice: 1.5, rating: 89 },
+{ name: 'Ayush Badoni', role: 'Batsman', basePrice: 1, rating: 62 },
+{ name: 'Ashton Turner', role: 'Batsman', basePrice: 1, rating: 60 },
+{ name: 'Shubman Gill', role: 'Batsman', basePrice: 2, rating: 91 },
+{ name: 'Sai Sudharsan', role: 'Batsman', basePrice: 1.5, rating: 77 },
+{ name: 'David Miller', role: 'Batsman', basePrice: 1.5, rating: 75 },
+{ name: 'Kane Williamson', role: 'Batsman', basePrice: 1.5, rating: 66 },
+{ name: 'Abhinav Manohar', role: 'Batsman', basePrice: 1, rating: 70 },
+{ name: 'Travis Head', role: 'Batsman', basePrice: 1.5, rating: 89 },
+{ name: 'Abhishek Sharma', role: 'Batsman', basePrice: 1.5, rating: 88 },
+{ name: 'Aiden Markram', role: 'Batsman', basePrice: 1.5, rating: 77 },
+{ name: 'Rahul Tripathi', role: 'Batsman', basePrice: 1.5, rating: 74 },
+{ name: 'Swastik Chikara', role: 'Batsman', basePrice: 0.5, rating: 65 },
+{ name: 'Heinrich Klaasen', role: 'Batsman', basePrice: 2, rating: 93 },
+
+
+
+// Wicket-keepers
+{ name: 'Phil Salt', role: 'Wicket-keeper', basePrice: 1.5, rating: 88 },
+{ name: 'Jitesh Sharma', role: 'Wicket-keeper', basePrice: 1, rating: 83 },
+{ name: 'Tim Seifert', role: 'Wicket-keeper', basePrice: 1, rating: 71 },
+
+// All-rounders
+{ name: 'Liam Livingstone', role: 'All-rounder', basePrice: 1.5, rating: 79 },
+{ name: 'Krunal Pandya', role: 'All-rounder', basePrice: 1, rating: 82 },
+{ name: 'Swapnil Singh', role: 'All-rounder', basePrice: 0.5, rating: 64 },
+{ name: 'Tim David', role: 'All-rounder', basePrice: 1.5, rating: 76 },
+{ name: 'Romario Shepherd', role: 'All-rounder', basePrice: 1, rating: 83 },
+{ name: 'Manoj Bhandage', role: 'All-rounder', basePrice: 0.5, rating: 62 },
+{ name: 'Mohit Rathee', role: 'All-rounder', basePrice: 0.5, rating: 53 },
+
+// Bowlers
+{ name: 'Blessing Muzarabani', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Josh Hazlewood', role: 'Bowler', basePrice: 2, rating: 90 },
+{ name: 'Rasikh Dar', role: 'Bowler', basePrice: 0.5, rating: 75 },
+{ name: 'Suyash Sharma', role: 'Bowler', basePrice: 1, rating: 80 },
+{ name: 'Bhuvneshwar Kumar', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Nuwan Thushara', role: 'Bowler', basePrice: 1.5, rating: 87 },
+{ name: 'Lungi Ngidi', role: 'Bowler', basePrice: 1.5, rating: 85 },
+{ name: 'Abhinandan Singh', role: 'Bowler', basePrice: 0.5, rating: 70 },
+{ name: 'Yash Dayal', role: 'Bowler', basePrice: 1, rating: 81 },
+
+
+// Batters
+
+
+// Wicket-Keepers
+{ name: 'MS Dhoni', role: 'Wicket-keeper', basePrice: 2, rating: 90 },
+{ name: 'Devon Conway', role: 'Wicket-keeper', basePrice: 1.5, rating: 88 },
+{ name: 'Avanish Rao Aravelly', role: 'Wicket-keeper', basePrice: 0.5, rating: 74 },
+
+// All-rounders
+{ name: 'Ravindra Jadeja', role: 'All-rounder', basePrice: 2, rating: 92 },
+{ name: 'Mitchell Santner', role: 'All-rounder', basePrice: 1, rating: 83 },
+{ name: 'Moeen Ali', role: 'All-rounder', basePrice: 1.5, rating: 85 },
+{ name: 'Shardul Thakur', role: 'All-rounder', basePrice: 1.5, rating: 84 },
+{ name: 'Nishant Sindhu', role: 'All-rounder', basePrice: 0.5, rating: 76 },
+
+// Bowlers
+{ name: 'Matheesha Pathirana', role: 'Bowler', basePrice: 1.5, rating: 88 },
+{ name: 'Mustafizur Rahman', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Deepak Chahar', role: 'Bowler', basePrice: 1.5, rating: 85 },
+{ name: 'Tushar Deshpande', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Mukesh Choudhary', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Simarjeet Singh', role: 'Bowler', basePrice: 0.5, rating: 78 },
+{ name: 'Prashant Solanki', role: 'Bowler', basePrice: 0.5, rating: 75 },
+
+
+// Batters
+
+// Wicket-Keepers
+{ name: 'Ishan Kishan', role: 'Wicket-keeper', basePrice: 1.5, rating: 87 },
+{ name: 'Tristan Stubbs', role: 'Wicket-keeper', basePrice: 1, rating: 82 },
+
+// All-rounders
+{ name: 'Hardik Pandya', role: 'All-rounder', basePrice: 2, rating: 91 },
+{ name: 'Tim David', role: 'All-rounder', basePrice: 1.5, rating: 86 },
+{ name: 'Mohammad Nabi', role: 'All-rounder', basePrice: 1, rating: 82 },
+{ name: 'Arjun Tendulkar', role: 'All-rounder', basePrice: 0.5, rating: 74 },
+{ name: 'Shams Mulani', role: 'All-rounder', basePrice: 0.5, rating: 76 },
+
+// Bowlers
+{ name: 'Jasprit Bumrah', role: 'Bowler', basePrice: 2, rating: 96 },
+{ name: 'Gerald Coetzee', role: 'Bowler', basePrice: 1.5, rating: 88 },
+{ name: 'Jason Behrendorff', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Piyush Chawla', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Kumar Kartikeya', role: 'Bowler', basePrice: 0.5, rating: 79 },
+{ name: 'Akash Madhwal', role: 'Bowler', basePrice: 1, rating: 81 },
+{ name: 'Nuwan Thushara', role: 'Bowler', basePrice: 1.5, rating: 87 },
+// Batters
+
+
+// Wicket-Keepers
+
+// All-rounders
+{ name: 'Sam Curran', role: 'All-rounder', basePrice: 2, rating: 90 },
+{ name: 'Sikandar Raza', role: 'All-rounder', basePrice: 1, rating: 83 },
+{ name: 'Harpreet Brar', role: 'All-rounder', basePrice: 1, rating: 82 },
+{ name: 'Rishi Dhawan', role: 'All-rounder', basePrice: 0.5, rating: 76 },
+{ name: 'Shivam Singh', role: 'All-rounder', basePrice: 0.5, rating: 74 },
+
+// Bowlers
+{ name: 'Kagiso Rabada', role: 'Bowler', basePrice: 2, rating: 92 },
+{ name: 'Arshdeep Singh', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Harshal Patel', role: 'Bowler', basePrice: 1.5, rating: 85 },
+{ name: 'Rahul Chahar', role: 'Bowler', basePrice: 1.5, rating: 84 },
+{ name: 'Nathan Ellis', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Vidwath Kaverappa', role: 'Bowler', basePrice: 0.5, rating: 77 },
+{ name: 'Prince Choudhary', role: 'Bowler', basePrice: 0.5, rating: 73 }
+,
+// Batters
+
+// Wicket-Keepers
+{ name: 'Phil Salt', role: 'Wicket-keeper', basePrice: 1.5, rating: 88 },
+{ name: 'KS Bharat', role: 'Wicket-keeper', basePrice: 0.5, rating: 76 },
+
+// All-rounders
+{ name: 'Andre Russell', role: 'All-rounder', basePrice: 2, rating: 92 },
+{ name: 'Sunil Narine', role: 'All-rounder', basePrice: 1.5, rating: 89 },
+{ name: 'Venkatesh Iyer', role: 'All-rounder', basePrice: 1.5, rating: 85 },
+{ name: 'Ramandeep Singh', role: 'All-rounder', basePrice: 1, rating: 80 },
+{ name: 'Anukul Roy', role: 'All-rounder', basePrice: 0.5, rating: 77 },
+
+// Bowlers
+{ name: 'Mitchell Starc', role: 'Bowler', basePrice: 2, rating: 91 },
+{ name: 'Varun Chakravarthy', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Harshit Rana', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Suyash Sharma', role: 'Bowler', basePrice: 1, rating: 81 },
+{ name: 'Vaibhav Arora', role: 'Bowler', basePrice: 1, rating: 80 },
+{ name: 'Chetan Sakariya', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Mujeeb Ur Rahman', role: 'Bowler', basePrice: 1, rating: 84 }
+,
+// Batters
+{ name: 'David Warner', role: 'Batsman', basePrice: 1.5, rating: 88 },
+{ name: 'Prithvi Shaw', role: 'Batsman', basePrice: 1.5, rating: 85 },
+{ name: 'Shai Hope', role: 'Batsman', basePrice: 1.5, rating: 86 },
+{ name: 'Yash Dhull', role: 'Batsman', basePrice: 1, rating: 80 },
+{ name: 'Harry Brook', role: 'Batsman', basePrice: 1.5, rating: 87 },
+
+// Wicket-Keepers
+{ name: 'Rishabh Pant', role: 'Wicket-keeper', basePrice: 2, rating: 92 },
+{ name: 'Abhishek Porel', role: 'Wicket-keeper', basePrice: 1, rating: 82 },
+
+// All-rounders
+{ name: 'Axar Patel', role: 'All-rounder', basePrice: 1.5, rating: 88 },
+{ name: 'Mitchell Marsh', role: 'All-rounder', basePrice: 1.5, rating: 86 },
+{ name: 'Sumit Kumar', role: 'All-rounder', basePrice: 0.5, rating: 76 },
+{ name: 'Lalit Yadav', role: 'All-rounder', basePrice: 1, rating: 79 },
+
+// Bowlers
+{ name: 'Kuldeep Yadav', role: 'Bowler', basePrice: 1.5, rating: 88 },
+{ name: 'Anrich Nortje', role: 'Bowler', basePrice: 1.5, rating: 89 },
+{ name: 'Ishant Sharma', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Mukesh Kumar', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Khaleel Ahmed', role: 'Bowler', basePrice: 1.5, rating: 84 },
+{ name: 'Jhye Richardson', role: 'Bowler', basePrice: 1.5, rating: 85 },
+{ name: 'Rasikh Dar', role: 'Bowler', basePrice: 0.5, rating: 75 },
+{ name: 'Vicky Ostwal', role: 'Bowler', basePrice: 0.5, rating: 77 }
+,
+// Batters
+
+
+// Wicket-Keepers
+{ name: 'Quinton de Kock', role: 'Wicket-keeper', basePrice: 1.5, rating: 88 },
+{ name: 'KL Rahul', role: 'Wicket-keeper', basePrice: 2, rating: 90 },  // WK option
+{ name: 'Nicholas Pooran', role: 'Wicket-keeper', basePrice: 1.5, rating: 89 },  // WK option
+
+// All-rounders
+{ name: 'Marcus Stoinis', role: 'All-rounder', basePrice: 1.5, rating: 86 },
+{ name: 'Krunal Pandya', role: 'All-rounder', basePrice: 1.5, rating: 82 },
+{ name: 'Deepak Hooda', role: 'All-rounder', basePrice: 1.5, rating: 84 },
+{ name: 'Kyle Mayers', role: 'All-rounder', basePrice: 1.5, rating: 85 },
+{ name: 'Prerak Mankad', role: 'All-rounder', basePrice: 1, rating: 78 },
+{ name: 'Arshad Khan', role: 'All-rounder', basePrice: 0.5, rating: 74 },
+
+// Bowlers
+{ name: 'Ravi Bishnoi', role: 'Bowler', basePrice: 1.5, rating: 87 },
+{ name: 'Mohsin Khan', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Naveen-ul-Haq', role: 'Bowler', basePrice: 1, rating: 84 },
+{ name: 'Yash Thakur', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Shamar Joseph', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Mayank Yadav', role: 'Bowler', basePrice: 1, rating: 85 },
+{ name: 'Amit Mishra', role: 'Bowler', basePrice: 0.5, rating: 75 }
+,// Batters
+
+// Wicket-Keepers
+{ name: 'Wriddhiman Saha', role: 'Wicket-keeper', basePrice: 1, rating: 82 },
+{ name: 'BR Sharath', role: 'Wicket-keeper', basePrice: 0.5, rating: 74 },
+
+// All-rounders
+{ name: 'Rahul Tewatia', role: 'All-rounder', basePrice: 1.5, rating: 84 },
+{ name: 'Vijay Shankar', role: 'All-rounder', basePrice: 1, rating: 82 },
+{ name: 'Shahrukh Khan', role: 'All-rounder', basePrice: 1, rating: 81 },
+{ name: 'Azmatullah Omarzai', role: 'All-rounder', basePrice: 1.5, rating: 85 },
+{ name: 'Darshan Nalkande', role: 'All-rounder', basePrice: 0.5, rating: 75 },
+
+// Bowlers
+{ name: 'Mohammed Shami', role: 'Bowler', basePrice: 2, rating: 93 },
+{ name: 'Rashid Khan', role: 'Bowler', basePrice: 2, rating: 94 },
+{ name: 'Noor Ahmad', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Joshua Little', role: 'Bowler', basePrice: 1.5, rating: 84 },
+{ name: 'Umesh Yadav', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Sai Kishore', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Manav Suthar', role: 'Bowler', basePrice: 0.5, rating: 74 }
+,// Batters
+
+
+// Wicket-Keepers
+{ name: 'Heinrich Klaasen', role: 'Wicket-keeper', basePrice: 2, rating: 93 }, // WK option
+{ name: 'Upendra Yadav', role: 'Wicket-keeper', basePrice: 0.5, rating: 75 },
+
+// All-rounders
+{ name: 'Washington Sundar', role: 'All-rounder', basePrice: 1, rating: 82 },
+{ name: 'Marco Jansen', role: 'All-rounder', basePrice: 1.5, rating: 86 },
+{ name: 'Shahbaz Ahmed', role: 'All-rounder', basePrice: 1, rating: 81 },
+{ name: 'Pat Cummins', role: 'All-rounder', basePrice: 2, rating: 91 }, // Captain & AR
+
+// Bowlers
+{ name: 'Bhuvneshwar Kumar', role: 'Bowler', basePrice: 1.5, rating: 85 },
+{ name: 'T Natarajan', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Umran Malik', role: 'Bowler', basePrice: 1.5, rating: 87 },
+{ name: 'Mayank Markande', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Fazalhaq Farooqi', role: 'Bowler', basePrice: 1, rating: 84 },
+{ name: 'Jaydev Unadkat', role: 'Bowler', basePrice: 0.5, rating: 76 },
+{ name: 'Vijayakanth Viyaskanth', role: 'Bowler', basePrice: 0.5, rating: 78 }
+,// Batters
+{ name: 'Yashasvi Jaiswal', role: 'Batsman', basePrice: 2, rating: 92 },  // retained
+{ name: 'Sanju Samson', role: 'Batsman', basePrice: 2, rating: 90 },  // WK-batter
+{ name: 'Shimron Hetmyer', role: 'Batsman', basePrice: 1.5, rating: 88 },
+{ name: 'Vaibhav Suryavanshi', role: 'Batsman', basePrice: 1, rating: 85 },
+{ name: 'Shubham Dubey', role: 'Batsman', basePrice: 0.5, rating: 80 },
+
+// Wicket-Keepers
+{ name: 'Sanju Samson', role: 'Wicket-keeper', basePrice: 2, rating: 90 },  // dual role
+{ name: 'Dhruv Jurel', role: 'Wicket-keeper', basePrice: 1.5, rating: 86 },
+
+// All-rounders
+{ name: 'Riyan Parag', role: 'All-rounder', basePrice: 1.5, rating: 85 },
+{ name: 'Nitish Rana', role: 'All-rounder', basePrice: 1.5, rating: 86 },
+{ name: 'Wanindu Hasaranga', role: 'All-rounder', basePrice: 1.5, rating: 89 },
+
+// Bowlers
+{ name: 'Jofra Archer', role: 'Bowler', basePrice: 2, rating: 91 },
+{ name: 'Maheesh Theekshana', role: 'Bowler', basePrice: 1.5, rating: 87 },
+{ name: 'Sandeep Sharma', role: 'Bowler', basePrice: 1.5, rating: 84 },
+{ name: 'Tushar Deshpande', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Fazalhaq Farooqi', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Kwena Maphaka', role: 'Bowler', basePrice: 1, rating: 80 },
+{ name: 'Akash Madhwal', role: 'Bowler', basePrice: 1, rating: 81 },
+{ name: 'Kumar Kartikeya', role: 'Bowler', basePrice: 0.5, rating: 78 },
+{ name: 'Yudhvir Singh Charak', role: 'Bowler', basePrice: 0.5, rating: 77 }
+
+
+        ];
+
+        let gameState = {
+            currentPlayerIndex: 0,
+            currentBid: 0,
+            currentBidder: null,
+            teamData: teams.map(t => ({
+                ...t,
+                purse: 135,
+                rtmCards: 3,
+                players: [],
+                isOut: false
+            })),
+            selectedTeam: 0,
+            isAuctionActive: false,
+            rtmPending: false,
+            rtmTeamIndex: null,
+            biddingActive: false,
+            biddingTimer: null,
+            noBidCount: 0,
+            countdown: 0
+        };
+
+        function initGame() {
+            renderTeams();
+        }
+
+        function renderTeams() {
+            const sidebar = document.getElementById('teamsSidebar');
+            sidebar.innerHTML = '<h3 style="margin-bottom: 20px; color: #333;">Teams</h3>';
+            
+            gameState.teamData.forEach((team, index) => {
+                const card = document.createElement('div');
+                card.className = `team-card ${index === gameState.selectedTeam ? 'selected' : ''}`;
+                card.onclick = () => selectTeam(index);
+                
+                card.innerHTML = `
+                    <div class="team-header">
+                        <div class="team-logo" style="background: ${team.color}">${team.short}</div>
+                        <strong>${team.name}</strong>
+                    </div>
+                    <div class="team-info">
+                        <div>💰 Purse: ₹${team.purse.toFixed(1)} Cr</div>
+                        <div>🎯 RTM Cards: ${team.rtmCards}</div>
+                        <div>👥 Players: ${team.players.length}</div>
+                    </div>
+                    <div class="squad-list">
+                        ${team.players.map(p => `<div>• ${p.name} (₹${p.price} Cr)</div>`).join('')}
+                    </div>
+                `;
+                
+                sidebar.appendChild(card);
+            });
+        }
+
+        function selectTeam(index) {
+            gameState.selectedTeam = index;
+            renderTeams();
+        }
+
+        function startAuction() {
+            gameState.isAuctionActive = true;
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('auctionScreen').style.display = 'block';
+            showCurrentPlayer();
+        }
+
+        function showCurrentPlayer() {
+            const player = players[gameState.currentPlayerIndex];
+            gameState.currentBid = player.basePrice;
+            gameState.currentBidder = null;
+            gameState.noBidCount = 0;
+            gameState.countdown = 0;
+            
+            const showcase = document.getElementById('playerShowcase');
+            showcase.innerHTML = `
+                <h2>${player.name}</h2>
+                <div class="player-details">
+                    <div>⚡ Role: ${player.role}</div>
+                    <div>⭐ Rating: ${player.rating}/100</div>
+                    <div>💰 Base Price: ₹${player.basePrice} Cr</div>
+                </div>
+            `;
+            
+            updateBidDisplay();
+            renderBidButtons();
+            updateBiddingStatus('Waiting for bids...', 'waiting');
+            startAutoBidding();
+        }
+
+        function updateBidDisplay() {
+            document.getElementById('currentBidAmount').textContent = `₹${gameState.currentBid} Cr`;
+            const bidderEl = document.getElementById('currentBidder');
+            if (gameState.currentBidder !== null) {
+                const team = gameState.teamData[gameState.currentBidder];
+                bidderEl.textContent = `Leading: ${team.name}`;
+                bidderEl.style.color = team.color;
+                bidderEl.style.fontWeight = 'bold';
+            } else {
+                bidderEl.textContent = 'No bids yet';
+                bidderEl.style.color = '#666';
+            }
+        }
+
+        function updateBiddingStatus(message, type) {
+            const statusEl = document.getElementById('biddingStatus');
+            statusEl.textContent = message;
+            statusEl.className = `bidding-status ${type}`;
+        }
+
+        function renderBidButtons() {
+            const container = document.getElementById('bidButtons');
+            const bidOptions = [2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8.5, 9, 10, 12, 12.5, 14, 15, 16, 18, 20, 23.5, 24, 26, 27];
+            const userTeam = gameState.teamData[gameState.selectedTeam];
+            
+            container.innerHTML = '';
+            
+            // Filter bid options that are greater than current bid
+            const availableBids = bidOptions.filter(bid => bid > gameState.currentBid);
+            
+            // Show first 6 available bids
+            availableBids.slice(0, 6).forEach(bid => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-bid';
+                btn.textContent = `₹${bid} Cr`;
+                btn.disabled = bid > userTeam.purse || gameState.biddingActive;
+                btn.onclick = () => placeBidDirect(bid);
+                container.appendChild(btn);
+            });
+            
+            const passBtn = document.createElement('button');
+            passBtn.className = 'btn btn-pass';
+            passBtn.textContent = 'Pass on Player';
+            passBtn.disabled = gameState.biddingActive;
+            passBtn.onclick = passOnPlayer;
+            container.appendChild(passBtn);
+        }
+        
+        function placeBidDirect(bidAmount) {
+            if (gameState.biddingActive) return;
+            
+            gameState.currentBid = bidAmount;
+            gameState.currentBidder = gameState.selectedTeam;
+            gameState.noBidCount = 0;
+            
+            addLog(`${gameState.teamData[gameState.selectedTeam].short} bids ₹${gameState.currentBid} Cr`, 'bid');
+            updateBidDisplay();
+            renderBidButtons();
+            updateBiddingStatus('Waiting for other teams...', 'active');
+            
+            // Restart the bidding timer
+            if (gameState.biddingTimer) {
+                clearTimeout(gameState.biddingTimer);
+            }
+            gameState.biddingTimer = setTimeout(simulateAIBid, 2000);
+        }
+
+        function startAutoBidding() {
+            if (gameState.biddingTimer) {
+                clearTimeout(gameState.biddingTimer);
+            }
+            
+            gameState.biddingTimer = setTimeout(simulateAIBid, 2000);
+        }
+
+        function simulateAIBid() {
+            const bidOptions = [2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8.5, 9, 10, 12, 12.5, 14, 15, 16, 18, 20, 23.5, 24, 26, 27];
+            const player = players[gameState.currentPlayerIndex];
+            
+            // Get teams that can still bid (excluding user's team if they're the current bidder)
+            const availableTeams = gameState.teamData
+                .map((t, i) => ({ team: t, index: i }))
+                .filter(({ team, index }) => 
+                    !team.isOut && 
+                    team.purse > gameState.currentBid &&
+                    index !== gameState.currentBidder
+                );
+            
+            if (availableTeams.length === 0) {
+                // No AI teams can bid
+                handleNoBids();
+                return;
+            }
+            
+            // Calculate interest based on player rating and current bid
+            const maxPrice = player.rating / 100 * 25; // Max price based on rating
+            const currentPriceRatio = gameState.currentBid / maxPrice;
+            
+            // Higher price ratio = less likely to bid
+            const bidProbability = Math.max(0.15, 0.8 - currentPriceRatio);
+            
+            if (Math.random() < bidProbability) {
+                // Random team bids
+                const { team, index } = availableTeams[Math.floor(Math.random() * availableTeams.length)];
+                
+                // Find available bids for this team
+                const availableBids = bidOptions.filter(bid => 
+                    bid > gameState.currentBid && bid <= team.purse
+                );
+                
+                if (availableBids.length > 0) {
+                    // Pick a bid (prefer lower bids)
+                    const bidIndex = Math.floor(Math.random() * Math.min(3, availableBids.length));
+                    const newBid = availableBids[bidIndex];
+                    
+                    gameState.currentBid = newBid;
+                    gameState.currentBidder = index;
+                    gameState.noBidCount = 0;
+                    
+                    addLog(`${team.short} bids ₹${gameState.currentBid} Cr`, 'bid');
+                    updateBidDisplay();
+                    renderBidButtons();
+                    updateBiddingStatus('New bid! Waiting 2 seconds...', 'active');
+                    
+                    // Continue bidding
+                    gameState.biddingTimer = setTimeout(simulateAIBid, 2000);
+                } else {
+                    handleNoBids();
+                }
+            } else {
+                handleNoBids();
+            }
+        }
+
+        function handleNoBids() {
+            gameState.noBidCount++;
+            
+            // If no one bids for 2 consecutive rounds, sell or mark unsold
+            if (gameState.noBidCount >= 2) {
+                if (gameState.currentBidder !== null) {
+                    updateBiddingStatus('Going once... going twice... SOLD!', 'active');
+                    setTimeout(sellPlayer, 1000);
+                } else {
+                    updateBiddingStatus('No bids... UNSOLD!', 'waiting');
+                    setTimeout(unsoldPlayer, 1000);
+                }
+            } else {
+                updateBiddingStatus(`Going once... (${gameState.noBidCount}/2)`, 'active');
+                // Continue bidding
+                gameState.biddingTimer = setTimeout(simulateAIBid, 2000);
+            }
+        }
+
+        function passOnPlayer() {
+            // User passes, but AI teams continue
+            addLog(`${gameState.teamData[gameState.selectedTeam].short} passes`, 'bid');
+            updateBiddingStatus('You passed. Other teams may still bid...', 'waiting');
+        }
+
+        function sellPlayer() {
+            if (gameState.biddingTimer) {
+                clearTimeout(gameState.biddingTimer);
+            }
+            
+            const player = players[gameState.currentPlayerIndex];
+            const buyerTeam = gameState.teamData[gameState.currentBidder];
+            
+            buyerTeam.players.push({
+                ...player,
+                price: gameState.currentBid
+            });
+            buyerTeam.purse -= gameState.currentBid;
+            
+            addLog(`SOLD! ${player.name} to ${buyerTeam.short} for ₹${gameState.currentBid} Cr`, 'sold');
+            updateBiddingStatus('', '');
+            
+            setTimeout(nextPlayer, 1500);
+        }
+
+        function unsoldPlayer() {
+            if (gameState.biddingTimer) {
+                clearTimeout(gameState.biddingTimer);
+            }
+            
+            const player = players[gameState.currentPlayerIndex];
+            addLog(`${player.name} goes UNSOLD`, 'bid');
+            updateBiddingStatus('', '');
+            setTimeout(nextPlayer, 1000);
+        }
+
+        function nextPlayer() {
+            gameState.currentPlayerIndex++;
+            
+            if (gameState.currentPlayerIndex >= players.length) {
+                endAuction();
+            } else {
+                showCurrentPlayer();
+                renderTeams();
+            }
+        }
+
+        function endAuction() {
+            const showcase = document.getElementById('playerShowcase');
+            showcase.innerHTML = `
+                <h2>🎉 Auction Complete! 🎉</h2>
+                <p style="margin-top: 20px; font-size: 1.2em;">All players have been auctioned!</p>
+            `;
+            
+            document.getElementById('bidButtons').innerHTML = `
+                <button class="btn btn-bid" onclick="location.reload()">Start New Auction</button>
+            `;
+            
+            updateBiddingStatus('Auction Ended!', 'waiting');
+            renderTeams();
+        }
+
+        function addLog(message, type = '') {
+            const logContainer = document.getElementById('logEntries');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = message;
+            logContainer.insertBefore(entry, logContainer.firstChild);
+        }
+
+        initGame();
+    </script> -->
+
+<script>
+ const teams = [
+            { name: 'Mumbai Indians', short: 'MI', color: '#004BA0' },
+            { name: 'Chennai Super Kings', short: 'CSK', color: '#FDB913' },
+            { name: 'Royal Challengers Bangalore', short: 'RCB', color: '#EC1C24' },
+            { name: 'Kolkata Knight Riders', short: 'KKR', color: '#3A225D' },
+            { name: 'Delhi Capitals', short: 'DC', color: '#282968' },
+            { name: 'Punjab Kings', short: 'PBKS', color: '#DD1F2D' },
+            { name: 'Rajasthan Royals', short: 'RR', color: '#EA1A85' },
+            { name: 'Sunrisers Hyderabad', short: 'SRH', color: '#FF822A' },
+            { name: 'Gujarat Titans', short: 'GT', color: '#1C2E4A' },
+            { name: 'Lucknow Super Giants', short: 'LSG', color: '#00B2FF' }
+        ];
+
+        const players = [
+            
+            { name: 'Rajat Patidar', role: 'Batsman', basePrice: 1, rating: 84 },
+{ name: 'Virat Kohli', role: 'Batsman', basePrice: 2, rating: 95 },
+{ name: 'Mayank Agarwal', role: 'Batsman', basePrice: 1.5, rating: 86 },
+
+{ name: 'Devdutt Padikkal', role: 'Batsman', basePrice: 1.5, rating: 71 },
+{ name: 'Ruturaj Gaikwad', role: 'Batsman', basePrice: 2, rating: 91 },
+{ name: 'Shivam Dube', role: 'Batsman', basePrice: 1.5, rating: 87 },
+{ name: 'Ajinkya Rahane', role: 'Batsman', basePrice: 1, rating: 72 },
+{ name: 'Sameer Rizvi', role: 'Batsman', basePrice: 1, rating: 65 },
+{ name: 'Rachin Ravindra', role: 'Batsman', basePrice: 1.5, rating: 75 },
+{ name: 'Rohit Sharma', role: 'Batsman', basePrice: 2, rating: 94 },
+{ name: 'Suryakumar Yadav', role: 'Batsman', basePrice: 2, rating: 93 },
+{ name: 'Tilak Varma', role: 'Batsman', basePrice: 1.5, rating: 76 },
+{ name: 'Dewald Brevis', role: 'Batsman', basePrice: 1.5, rating: 75 },
+{ name: 'Nehal Wadhera', role: 'Batsman', basePrice: 1, rating: 62 },
+
+{ name: 'Jonny Bairstow', role: 'Batsman', basePrice: 1.5, rating: 77 },
+{ name: 'Shashank Singh', role: 'Batsman', basePrice: 1, rating: 72 },
+{ name: 'Prabhsimran Singh', role: 'Batsman', basePrice: 1, rating: 71 },
+
+{ name: 'Ashutosh Sharma', role: 'Batsman', basePrice: 1, rating: 73 },
+{ name: 'Shreyas Iyer', role: 'Batsman', basePrice: 1.5, rating: 97 },
+{ name: 'Rahmanullah Gurbaz', role: 'Batsman', basePrice: 1.5, rating: 76 },
+{ name: 'Nitish Rana', role: 'Batsman', basePrice: 1.5, rating: 75 },
+{ name: 'Rinku Singh', role: 'Batsman', basePrice: 1.5, rating: 88 },
+{ name: 'Manish Pandey', role: 'Batsman', basePrice: 1, rating: 61 },
+{ name: 'KL Rahul', role: 'Batsman', basePrice: 2, rating: 90 },
+{ name: 'Nicholas Pooran', role: 'Batsman', basePrice: 1.5, rating: 89 },
+{ name: 'Ayush Badoni', role: 'Batsman', basePrice: 1, rating: 62 },
+{ name: 'Ashton Turner', role: 'Batsman', basePrice: 1, rating: 60 },
+{ name: 'Shubman Gill', role: 'Batsman', basePrice: 2, rating: 91 },
+{ name: 'Sai Sudharsan', role: 'Batsman', basePrice: 1.5, rating: 77 },
+{ name: 'David Miller', role: 'Batsman', basePrice: 1.5, rating: 75 },
+{ name: 'Kane Williamson', role: 'Batsman', basePrice: 1.5, rating: 66 },
+{ name: 'Abhinav Manohar', role: 'Batsman', basePrice: 1, rating: 70 },
+{ name: 'Travis Head', role: 'Batsman', basePrice: 1.5, rating: 89 },
+{ name: 'Abhishek Sharma', role: 'Batsman', basePrice: 1.5, rating: 88 },
+{ name: 'Aiden Markram', role: 'Batsman', basePrice: 1.5, rating: 77 },
+{ name: 'Rahul Tripathi', role: 'Batsman', basePrice: 1.5, rating: 74 },
+{ name: 'Swastik Chikara', role: 'Batsman', basePrice: 0.5, rating: 65 },
+{ name: 'Heinrich Klaasen', role: 'Batsman', basePrice: 2, rating: 93 },
+
+
+
+// Wicket-keepers
+{ name: 'Phil Salt', role: 'Wicket-keeper', basePrice: 1.5, rating: 88 },
+{ name: 'Jitesh Sharma', role: 'Wicket-keeper', basePrice: 1, rating: 83 },
+{ name: 'Tim Seifert', role: 'Wicket-keeper', basePrice: 1, rating: 71 },
+
+// All-rounders
+{ name: 'Liam Livingstone', role: 'All-rounder', basePrice: 1.5, rating: 79 },
+{ name: 'Krunal Pandya', role: 'All-rounder', basePrice: 1, rating: 82 },
+{ name: 'Swapnil Singh', role: 'All-rounder', basePrice: 0.5, rating: 64 },
+{ name: 'Tim David', role: 'All-rounder', basePrice: 1.5, rating: 76 },
+{ name: 'Romario Shepherd', role: 'All-rounder', basePrice: 1, rating: 83 },
+{ name: 'Manoj Bhandage', role: 'All-rounder', basePrice: 0.5, rating: 62 },
+{ name: 'Mohit Rathee', role: 'All-rounder', basePrice: 0.5, rating: 53 },
+
+// Bowlers
+{ name: 'Blessing Muzarabani', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Josh Hazlewood', role: 'Bowler', basePrice: 2, rating: 90 },
+{ name: 'Rasikh Dar', role: 'Bowler', basePrice: 0.5, rating: 75 },
+{ name: 'Suyash Sharma', role: 'Bowler', basePrice: 1, rating: 80 },
+{ name: 'Bhuvneshwar Kumar', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Nuwan Thushara', role: 'Bowler', basePrice: 1.5, rating: 87 },
+{ name: 'Lungi Ngidi', role: 'Bowler', basePrice: 1.5, rating: 85 },
+{ name: 'Abhinandan Singh', role: 'Bowler', basePrice: 0.5, rating: 70 },
+{ name: 'Yash Dayal', role: 'Bowler', basePrice: 1, rating: 81 },
+
+
+// Batters
+
+
+// Wicket-Keepers
+{ name: 'MS Dhoni', role: 'Wicket-keeper', basePrice: 2, rating: 90 },
+{ name: 'Devon Conway', role: 'Wicket-keeper', basePrice: 1.5, rating: 88 },
+{ name: 'Avanish Rao Aravelly', role: 'Wicket-keeper', basePrice: 0.5, rating: 74 },
+
+// All-rounders
+{ name: 'Ravindra Jadeja', role: 'All-rounder', basePrice: 2, rating: 92 },
+{ name: 'Mitchell Santner', role: 'All-rounder', basePrice: 1, rating: 83 },
+{ name: 'Moeen Ali', role: 'All-rounder', basePrice: 1.5, rating: 85 },
+{ name: 'Shardul Thakur', role: 'All-rounder', basePrice: 1.5, rating: 84 },
+{ name: 'Nishant Sindhu', role: 'All-rounder', basePrice: 0.5, rating: 76 },
+
+// Bowlers
+{ name: 'Matheesha Pathirana', role: 'Bowler', basePrice: 1.5, rating: 88 },
+{ name: 'Mustafizur Rahman', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Deepak Chahar', role: 'Bowler', basePrice: 1.5, rating: 85 },
+{ name: 'Tushar Deshpande', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Mukesh Choudhary', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Simarjeet Singh', role: 'Bowler', basePrice: 0.5, rating: 78 },
+{ name: 'Prashant Solanki', role: 'Bowler', basePrice: 0.5, rating: 75 },
+
+
+// Batters
+
+// Wicket-Keepers
+{ name: 'Ishan Kishan', role: 'Wicket-keeper', basePrice: 1.5, rating: 87 },
+{ name: 'Tristan Stubbs', role: 'Wicket-keeper', basePrice: 1, rating: 82 },
+
+// All-rounders
+{ name: 'Hardik Pandya', role: 'All-rounder', basePrice: 2, rating: 91 },
+{ name: 'Tim David', role: 'All-rounder', basePrice: 1.5, rating: 86 },
+{ name: 'Mohammad Nabi', role: 'All-rounder', basePrice: 1, rating: 82 },
+{ name: 'Arjun Tendulkar', role: 'All-rounder', basePrice: 0.5, rating: 74 },
+{ name: 'Shams Mulani', role: 'All-rounder', basePrice: 0.5, rating: 76 },
+
+// Bowlers
+{ name: 'Jasprit Bumrah', role: 'Bowler', basePrice: 2, rating: 96 },
+{ name: 'Gerald Coetzee', role: 'Bowler', basePrice: 1.5, rating: 88 },
+{ name: 'Jason Behrendorff', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Piyush Chawla', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Kumar Kartikeya', role: 'Bowler', basePrice: 0.5, rating: 79 },
+{ name: 'Akash Madhwal', role: 'Bowler', basePrice: 1, rating: 81 },
+{ name: 'Nuwan Thushara', role: 'Bowler', basePrice: 1.5, rating: 87 },
+// Batters
+
+
+// Wicket-Keepers
+
+// All-rounders
+{ name: 'Sam Curran', role: 'All-rounder', basePrice: 2, rating: 90 },
+{ name: 'Sikandar Raza', role: 'All-rounder', basePrice: 1, rating: 83 },
+{ name: 'Harpreet Brar', role: 'All-rounder', basePrice: 1, rating: 82 },
+{ name: 'Rishi Dhawan', role: 'All-rounder', basePrice: 0.5, rating: 76 },
+{ name: 'Shivam Singh', role: 'All-rounder', basePrice: 0.5, rating: 74 },
+
+// Bowlers
+{ name: 'Kagiso Rabada', role: 'Bowler', basePrice: 2, rating: 92 },
+{ name: 'Arshdeep Singh', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Harshal Patel', role: 'Bowler', basePrice: 1.5, rating: 85 },
+{ name: 'Rahul Chahar', role: 'Bowler', basePrice: 1.5, rating: 84 },
+{ name: 'Nathan Ellis', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Vidwath Kaverappa', role: 'Bowler', basePrice: 0.5, rating: 77 },
+{ name: 'Prince Choudhary', role: 'Bowler', basePrice: 0.5, rating: 73 }
+,
+// Batters
+
+// Wicket-Keepers
+{ name: 'Phil Salt', role: 'Wicket-keeper', basePrice: 1.5, rating: 88 },
+{ name: 'KS Bharat', role: 'Wicket-keeper', basePrice: 0.5, rating: 76 },
+
+// All-rounders
+{ name: 'Andre Russell', role: 'All-rounder', basePrice: 2, rating: 92 },
+{ name: 'Sunil Narine', role: 'All-rounder', basePrice: 1.5, rating: 89 },
+{ name: 'Venkatesh Iyer', role: 'All-rounder', basePrice: 1.5, rating: 85 },
+{ name: 'Ramandeep Singh', role: 'All-rounder', basePrice: 1, rating: 80 },
+{ name: 'Anukul Roy', role: 'All-rounder', basePrice: 0.5, rating: 77 },
+
+// Bowlers
+{ name: 'Mitchell Starc', role: 'Bowler', basePrice: 2, rating: 91 },
+{ name: 'Varun Chakravarthy', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Harshit Rana', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Suyash Sharma', role: 'Bowler', basePrice: 1, rating: 81 },
+{ name: 'Vaibhav Arora', role: 'Bowler', basePrice: 1, rating: 80 },
+{ name: 'Chetan Sakariya', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Mujeeb Ur Rahman', role: 'Bowler', basePrice: 1, rating: 84 }
+,
+// Batters
+{ name: 'David Warner', role: 'Batsman', basePrice: 1.5, rating: 88 },
+{ name: 'Prithvi Shaw', role: 'Batsman', basePrice: 1.5, rating: 85 },
+{ name: 'Shai Hope', role: 'Batsman', basePrice: 1.5, rating: 86 },
+{ name: 'Yash Dhull', role: 'Batsman', basePrice: 1, rating: 80 },
+{ name: 'Harry Brook', role: 'Batsman', basePrice: 1.5, rating: 87 },
+
+// Wicket-Keepers
+{ name: 'Rishabh Pant', role: 'Wicket-keeper', basePrice: 2, rating: 92 },
+{ name: 'Abhishek Porel', role: 'Wicket-keeper', basePrice: 1, rating: 82 },
+
+// All-rounders
+{ name: 'Axar Patel', role: 'All-rounder', basePrice: 1.5, rating: 88 },
+{ name: 'Mitchell Marsh', role: 'All-rounder', basePrice: 1.5, rating: 86 },
+{ name: 'Sumit Kumar', role: 'All-rounder', basePrice: 0.5, rating: 76 },
+{ name: 'Lalit Yadav', role: 'All-rounder', basePrice: 1, rating: 79 },
+
+// Bowlers
+{ name: 'Kuldeep Yadav', role: 'Bowler', basePrice: 1.5, rating: 88 },
+{ name: 'Anrich Nortje', role: 'Bowler', basePrice: 1.5, rating: 89 },
+{ name: 'Ishant Sharma', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Mukesh Kumar', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Khaleel Ahmed', role: 'Bowler', basePrice: 1.5, rating: 84 },
+{ name: 'Jhye Richardson', role: 'Bowler', basePrice: 1.5, rating: 85 },
+{ name: 'Rasikh Dar', role: 'Bowler', basePrice: 0.5, rating: 75 },
+{ name: 'Vicky Ostwal', role: 'Bowler', basePrice: 0.5, rating: 77 }
+,
+// Batters
+
+
+// Wicket-Keepers
+{ name: 'Quinton de Kock', role: 'Wicket-keeper', basePrice: 1.5, rating: 88 },
+{ name: 'KL Rahul', role: 'Wicket-keeper', basePrice: 2, rating: 90 },  // WK option
+{ name: 'Nicholas Pooran', role: 'Wicket-keeper', basePrice: 1.5, rating: 89 },  // WK option
+
+// All-rounders
+{ name: 'Marcus Stoinis', role: 'All-rounder', basePrice: 1.5, rating: 86 },
+{ name: 'Krunal Pandya', role: 'All-rounder', basePrice: 1.5, rating: 82 },
+{ name: 'Deepak Hooda', role: 'All-rounder', basePrice: 1.5, rating: 84 },
+{ name: 'Kyle Mayers', role: 'All-rounder', basePrice: 1.5, rating: 85 },
+{ name: 'Prerak Mankad', role: 'All-rounder', basePrice: 1, rating: 78 },
+{ name: 'Arshad Khan', role: 'All-rounder', basePrice: 0.5, rating: 74 },
+
+// Bowlers
+{ name: 'Ravi Bishnoi', role: 'Bowler', basePrice: 1.5, rating: 87 },
+{ name: 'Mohsin Khan', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Naveen-ul-Haq', role: 'Bowler', basePrice: 1, rating: 84 },
+{ name: 'Yash Thakur', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Shamar Joseph', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Mayank Yadav', role: 'Bowler', basePrice: 1, rating: 85 },
+{ name: 'Amit Mishra', role: 'Bowler', basePrice: 0.5, rating: 75 }
+,// Batters
+
+// Wicket-Keepers
+{ name: 'Wriddhiman Saha', role: 'Wicket-keeper', basePrice: 1, rating: 82 },
+{ name: 'BR Sharath', role: 'Wicket-keeper', basePrice: 0.5, rating: 74 },
+
+// All-rounders
+{ name: 'Rahul Tewatia', role: 'All-rounder', basePrice: 1.5, rating: 84 },
+{ name: 'Vijay Shankar', role: 'All-rounder', basePrice: 1, rating: 82 },
+{ name: 'Shahrukh Khan', role: 'All-rounder', basePrice: 1, rating: 81 },
+{ name: 'Azmatullah Omarzai', role: 'All-rounder', basePrice: 1.5, rating: 85 },
+{ name: 'Darshan Nalkande', role: 'All-rounder', basePrice: 0.5, rating: 75 },
+
+// Bowlers
+{ name: 'Mohammed Shami', role: 'Bowler', basePrice: 2, rating: 93 },
+{ name: 'Rashid Khan', role: 'Bowler', basePrice: 2, rating: 94 },
+{ name: 'Noor Ahmad', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Joshua Little', role: 'Bowler', basePrice: 1.5, rating: 84 },
+{ name: 'Umesh Yadav', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Sai Kishore', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Manav Suthar', role: 'Bowler', basePrice: 0.5, rating: 74 }
+,// Batters
+
+
+// Wicket-Keepers
+{ name: 'Heinrich Klaasen', role: 'Wicket-keeper', basePrice: 2, rating: 93 }, // WK option
+{ name: 'Upendra Yadav', role: 'Wicket-keeper', basePrice: 0.5, rating: 75 },
+
+// All-rounders
+{ name: 'Washington Sundar', role: 'All-rounder', basePrice: 1, rating: 82 },
+{ name: 'Marco Jansen', role: 'All-rounder', basePrice: 1.5, rating: 86 },
+{ name: 'Shahbaz Ahmed', role: 'All-rounder', basePrice: 1, rating: 81 },
+{ name: 'Pat Cummins', role: 'All-rounder', basePrice: 2, rating: 91 }, // Captain & AR
+
+// Bowlers
+{ name: 'Bhuvneshwar Kumar', role: 'Bowler', basePrice: 1.5, rating: 85 },
+{ name: 'T Natarajan', role: 'Bowler', basePrice: 1.5, rating: 86 },
+{ name: 'Umran Malik', role: 'Bowler', basePrice: 1.5, rating: 87 },
+{ name: 'Mayank Markande', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Fazalhaq Farooqi', role: 'Bowler', basePrice: 1, rating: 84 },
+{ name: 'Jaydev Unadkat', role: 'Bowler', basePrice: 0.5, rating: 76 },
+{ name: 'Vijayakanth Viyaskanth', role: 'Bowler', basePrice: 0.5, rating: 78 }
+,// Batters
+{ name: 'Yashasvi Jaiswal', role: 'Batsman', basePrice: 2, rating: 92 },  // retained
+{ name: 'Sanju Samson', role: 'Batsman', basePrice: 2, rating: 90 },  // WK-batter
+{ name: 'Shimron Hetmyer', role: 'Batsman', basePrice: 1.5, rating: 88 },
+{ name: 'Vaibhav Suryavanshi', role: 'Batsman', basePrice: 1, rating: 85 },
+{ name: 'Shubham Dubey', role: 'Batsman', basePrice: 0.5, rating: 80 },
+
+// Wicket-Keepers
+{ name: 'Sanju Samson', role: 'Wicket-keeper', basePrice: 2, rating: 90 },  // dual role
+{ name: 'Dhruv Jurel', role: 'Wicket-keeper', basePrice: 1.5, rating: 86 },
+
+// All-rounders
+{ name: 'Riyan Parag', role: 'All-rounder', basePrice: 1.5, rating: 85 },
+{ name: 'Nitish Rana', role: 'All-rounder', basePrice: 1.5, rating: 86 },
+{ name: 'Wanindu Hasaranga', role: 'All-rounder', basePrice: 1.5, rating: 89 },
+
+// Bowlers
+{ name: 'Jofra Archer', role: 'Bowler', basePrice: 2, rating: 91 },
+{ name: 'Maheesh Theekshana', role: 'Bowler', basePrice: 1.5, rating: 87 },
+{ name: 'Sandeep Sharma', role: 'Bowler', basePrice: 1.5, rating: 84 },
+{ name: 'Tushar Deshpande', role: 'Bowler', basePrice: 1, rating: 82 },
+{ name: 'Fazalhaq Farooqi', role: 'Bowler', basePrice: 1, rating: 83 },
+{ name: 'Kwena Maphaka', role: 'Bowler', basePrice: 1, rating: 80 },
+{ name: 'Akash Madhwal', role: 'Bowler', basePrice: 1, rating: 81 },
+{ name: 'Kumar Kartikeya', role: 'Bowler', basePrice: 0.5, rating: 78 },
+{ name: 'Yudhvir Singh Charak', role: 'Bowler', basePrice: 0.5, rating: 77 }
+
+
+        ];
+let gameState = {
+    currentPlayerIndex: 0,
+    currentBid: 0,
+    currentBidder: null,
+    teamData: teams.map(t => ({
+        ...t,
+        purse: 135,
+        rtmCards: 3,
+        players: [],
+        isOut: false
+    })),
+    selectedTeam: 0,
+    isAuctionActive: false,
+    rtmPending: false,
+    rtmTeamIndex: null,
+    biddingActive: false,
+    biddingTimer: null,
+    noBidCount: 0,
+    countdown: 0
+};
+
+function initGame() {
+    renderTeams();
+}
+
+function renderTeams() {
+    const sidebar = document.getElementById('teamsSidebar');
+    sidebar.innerHTML = '<h3 style="margin-bottom: 20px; color: #333;">Teams</h3>';
+    
+    gameState.teamData.forEach((team, index) => {
+        const card = document.createElement('div');
+        card.className = `team-card ${index === gameState.selectedTeam ? 'selected' : ''}`;
+        card.onclick = () => selectTeam(index);
+        
+        card.innerHTML = `
+            <div class="team-header">
+                <div class="team-logo" style="background: ${team.color}">${team.short}</div>
+                <strong>${team.name}</strong>
+            </div>
+            <div class="team-info">
+                <div>💰 Purse: ₹${team.purse.toFixed(1)} Cr</div>
+                <div>🎯 RTM Cards: ${team.rtmCards}</div>
+                <div>👥 Players: ${team.players.length}</div>
+            </div>
+            <div class="squad-list">
+                ${team.players.map(p => `<div>• ${p.name} (₹${p.price} Cr)</div>`).join('')}
+            </div>
+        `;
+        
+        sidebar.appendChild(card);
+    });
+}
+
+function selectTeam(index) {
+    gameState.selectedTeam = index;
+    renderTeams();
+}
+
+function startAuction() {
+    gameState.isAuctionActive = true;
+    document.getElementById('startScreen').style.display = 'none';
+    document.getElementById('auctionScreen').style.display = 'block';
+    showCurrentPlayer();
+}
+
+function showCurrentPlayer() {
+    const player = players[gameState.currentPlayerIndex];
+    gameState.currentBid = player.basePrice;
+    gameState.currentBidder = null;
+    gameState.noBidCount = 0;
+    gameState.countdown = 0;
+    
+    const showcase = document.getElementById('playerShowcase');
+    showcase.innerHTML = `
+        <h2>${player.name}</h2>
+        <div class="player-details">
+            <div>⚡ Role: ${player.role}</div>
+            <div>⭐ Rating: ${player.rating}/100</div>
+            <div>💰 Base Price: ₹${player.basePrice} Cr</div>
+        </div>
+    `;
+    
+    updateBidDisplay();
+    renderBidButtons();
+    updateBiddingStatus('Waiting for bids...', 'waiting');
+    startAutoBidding();
+}
+
+function updateBidDisplay() {
+    document.getElementById('currentBidAmount').textContent = `₹${gameState.currentBid} Cr`;
+    const bidderEl = document.getElementById('currentBidder');
+    if (gameState.currentBidder !== null) {
+        const team = gameState.teamData[gameState.currentBidder];
+        bidderEl.textContent = `Leading: ${team.name}`;
+        bidderEl.style.color = team.color;
+        bidderEl.style.fontWeight = 'bold';
+    } else {
+        bidderEl.textContent = 'No bids yet';
+        bidderEl.style.color = '#666';
+    }
+}
+
+function updateBiddingStatus(message, type) {
+    const statusEl = document.getElementById('biddingStatus');
+    statusEl.textContent = message;
+    statusEl.className = `bidding-status ${type}`;
+}
+
+function renderBidButtons() {
+    const container = document.getElementById('bidButtons');
+    const bidOptions = [2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8.5, 9, 10, 12, 12.5, 14, 15, 16, 18, 20, 23.5, 24, 26, 27];
+    const userTeam = gameState.teamData[gameState.selectedTeam];
+    
+    container.innerHTML = '';
+    
+    // Filter bid options that are greater than current bid
+    const availableBids = bidOptions.filter(bid => bid > gameState.currentBid);
+    
+    // Show first 6 available bids
+    availableBids.slice(0, 6).forEach(bid => {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-bid';
+        btn.textContent = `₹${bid} Cr`;
+        btn.disabled = bid > userTeam.purse || gameState.biddingActive;
+        btn.onclick = () => placeBidDirect(bid);
+        container.appendChild(btn);
+    });
+    
+    const passBtn = document.createElement('button');
+    passBtn.className = 'btn btn-pass';
+    passBtn.textContent = 'Pass on Player';
+    passBtn.disabled = gameState.biddingActive;
+    passBtn.onclick = passOnPlayer;
+    container.appendChild(passBtn);
+}
+
+function placeBidDirect(bidAmount) {
+    if (gameState.biddingActive) return;
+    
+    gameState.currentBid = bidAmount;
+    gameState.currentBidder = gameState.selectedTeam;
+    gameState.noBidCount = 0;
+    
+    addLog(`${gameState.teamData[gameState.selectedTeam].short} bids ₹${gameState.currentBid} Cr`, 'bid');
+    updateBidDisplay();
+    renderBidButtons();
+    updateBiddingStatus('Waiting for other teams...', 'active');
+    
+    // Restart the bidding timer
+    if (gameState.biddingTimer) {
+        clearTimeout(gameState.biddingTimer);
+    }
+    gameState.biddingTimer = setTimeout(simulateAIBid, 2000);
+}
+
+function startAutoBidding() {
+    if (gameState.biddingTimer) {
+        clearTimeout(gameState.biddingTimer);
+    }
+    
+    gameState.biddingTimer = setTimeout(simulateAIBid, 2000);
+}
+
+function simulateAIBid() {
+    const bidOptions = [2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8.5, 9, 10, 12, 12.5, 14, 15, 16, 18, 20, 23.5, 24, 26, 27];
+    const player = players[gameState.currentPlayerIndex];
+    
+    // Get teams that can still bid (excluding user's team if they're the current bidder)
+    const availableTeams = gameState.teamData
+        .map((t, i) => ({ team: t, index: i }))
+        .filter(({ team, index }) => 
+            !team.isOut && 
+            team.purse > gameState.currentBid &&
+            index !== gameState.currentBidder
+        );
+    
+    if (availableTeams.length === 0) {
+        // No AI teams can bid
+        handleNoBids();
+        return;
+    }
+    
+    // Calculate max price based on player rating ranges
+    let maxPrice;
+    if (player.rating >= 95) {
+        maxPrice = 20 + Math.random() * 6; // 20-26 Cr
+    } else if (player.rating >= 90) {
+        maxPrice = 16 + Math.random() * 3; // 16-19 Cr
+    } else if (player.rating >= 80) {
+        maxPrice = 10 + Math.random() * 5; // 10-15 Cr
+    } else if (player.rating >= 70) {
+        maxPrice = 6 + Math.random() * 3; // 6-9 Cr
+    } else {
+        maxPrice = 1 + Math.random() * 4; // 1-5 Cr
+    }
+    
+    const currentPriceRatio = gameState.currentBid / maxPrice;
+    
+    // Higher price ratio = less likely to bid
+    const bidProbability = Math.max(0.15, 0.8 - currentPriceRatio);
+    
+    if (Math.random() < bidProbability) {
+        // Random team bids
+        const { team, index } = availableTeams[Math.floor(Math.random() * availableTeams.length)];
+        
+        // Find available bids for this team
+        const availableBids = bidOptions.filter(bid => 
+            bid > gameState.currentBid && bid <= team.purse
+        );
+        
+        if (availableBids.length > 0) {
+            // Pick a bid (prefer lower bids)
+            const bidIndex = Math.floor(Math.random() * Math.min(3, availableBids.length));
+            const newBid = availableBids[bidIndex];
+            
+            gameState.currentBid = newBid;
+            gameState.currentBidder = index;
+            gameState.noBidCount = 0;
+            
+            addLog(`${team.short} bids ₹${gameState.currentBid} Cr`, 'bid');
+            updateBidDisplay();
+            renderBidButtons();
+            updateBiddingStatus('New bid! Waiting 2 seconds...', 'active');
+            
+            // Continue bidding
+            gameState.biddingTimer = setTimeout(simulateAIBid, 2000);
+        } else {
+            handleNoBids();
+        }
+    } else {
+        handleNoBids();
+    }
+}
+
+function handleNoBids() {
+    gameState.noBidCount++;
+    
+    // If no one bids for 2 consecutive rounds, sell or mark unsold
+    if (gameState.noBidCount >= 2) {
+        if (gameState.currentBidder !== null) {
+            updateBiddingStatus('Going once... going twice... SOLD!', 'active');
+            setTimeout(sellPlayer, 1000);
+        } else {
+            updateBiddingStatus('No bids... UNSOLD!', 'waiting');
+            setTimeout(unsoldPlayer, 1000);
+        }
+    } else {
+        updateBiddingStatus(`Going once... (${gameState.noBidCount}/2)`, 'active');
+        // Continue bidding
+        gameState.biddingTimer = setTimeout(simulateAIBid, 2000);
+    }
+}
+
+function passOnPlayer() {
+    // User passes, but AI teams continue
+    addLog(`${gameState.teamData[gameState.selectedTeam].short} passes`, 'bid');
+    updateBiddingStatus('You passed. Other teams may still bid...', 'waiting');
+}
+
+function sellPlayer() {
+    if (gameState.biddingTimer) {
+        clearTimeout(gameState.biddingTimer);
+    }
+    
+    const player = players[gameState.currentPlayerIndex];
+    const buyerTeam = gameState.teamData[gameState.currentBidder];
+    
+    buyerTeam.players.push({
+        ...player,
+        price: gameState.currentBid
+    });
+    buyerTeam.purse -= gameState.currentBid;
+    
+    addLog(`SOLD! ${player.name} to ${buyerTeam.short} for ₹${gameState.currentBid} Cr`, 'sold');
+    updateBiddingStatus('', '');
+    
+    setTimeout(nextPlayer, 1500);
+}
+
+function unsoldPlayer() {
+    if (gameState.biddingTimer) {
+        clearTimeout(gameState.biddingTimer);
+    }
+    
+    const player = players[gameState.currentPlayerIndex];
+    addLog(`${player.name} goes UNSOLD`, 'bid');
+    updateBiddingStatus('', '');
+    setTimeout(nextPlayer, 1000);
+}
+
+function nextPlayer() {
+    gameState.currentPlayerIndex++;
+    
+    if (gameState.currentPlayerIndex >= players.length) {
+        endAuction();
+    } else {
+        showCurrentPlayer();
+        renderTeams();
+    }
+}
+
+function endAuction() {
+    const showcase = document.getElementById('playerShowcase');
+    showcase.innerHTML = `
+        <h2>🎉 Auction Complete! 🎉</h2>
+        <p style="margin-top: 20px; font-size: 1.2em;">All players have been auctioned!</p>
+    `;
+    
+    document.getElementById('bidButtons').innerHTML = `
+        <button class="btn btn-bid" onclick="location.reload()">Start New Auction</button>
+    `;
+    
+    updateBiddingStatus('Auction Ended!', 'waiting');
+    renderTeams();
+}
+
+function addLog(message, type = '') {
+    const logContainer = document.getElementById('logEntries');
+    const entry = document.createElement('div');
+    entry.className = `log-entry ${type}`;
+    entry.textContent = message;
+    logContainer.insertBefore(entry, logContainer.firstChild);
+}
+
+initGame();
+</script>
+</body>
+</html>

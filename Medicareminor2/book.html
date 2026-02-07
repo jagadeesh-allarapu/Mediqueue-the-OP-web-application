@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container, .receipt-page {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input, select {
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 10px;
+      margin-top: 20px;
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #27ae60;
+    }
+
+    .message {
+      margin-top: 20px;
+      text-align: center;
+      color: red;
+      font-weight: bold;
+    }
+
+    /* Receipt Styling */
+    .receipt-page {
+      max-width: none;
+      width: 100%;
+      height: 100vh;
+      border: 10px solid #2ecc71;
+      box-sizing: border-box;
+      padding: 40px;
+      display: none;
+    }
+
+    .receipt-page h3 {
+      color: #333;
+    }
+
+    .receipt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 6px solid #2ecc71;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .receipt-header .title {
+      font-size: 32px;
+      font-weight: bold;
+      color: #2ecc71;
+    }
+
+    .receipt-header .bar {
+      background-color: #2ecc71;
+      width: 80px;
+      height: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table th, table td {
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+
+    table thead {
+      background-color: #d4f5e4;
+    }
+
+    .confirmation {
+      margin-top: 40px;
+      text-align: right;
+    }
+
+    .confirmation div {
+      display: inline-block;
+      padding: 15px 30px;
+      background-color: #2ecc71;
+      color: #fff;
+      font-weight: bold;
+      font-size: 18px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Form Section -->
+  <div class="container" id="formContainer">
+    <h1>Book Your Appointment</h1>
+    <form id="appointmentForm" action="connect.php" method="post">
+      <label for="fullName">Full Name:</label>
+      <input type="text" id="fullName" name="fullName" required>
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="healthProblem">Select Health Problem:</label>
+      <select id="healthProblem" name="healthProblem" required>
+        <option value="">--Select Health Problem--</option>
+        <option value="Fever">Fever</option>
+        <option value="Cold">Cold</option>
+        <option value="Cough">Cough</option>
+        <option value="Headache">Headache</option>
+        <option value="Back Pain">Back Pain</option>
+        <option value="Stomach Ache">Stomach Ache</option>
+        <option value="Diabetes">Diabetes</option>
+        <option value="Hypertension">Hypertension</option>
+        <option value="Asthma">Asthma</option>
+        <option value="Allergies">Allergies</option>
+        <option value="Arthritis">Arthritis</option>
+        <option value="Skin Problem">Skin Problem</option>
+        <option value="Cardiac Issues">Cardiac Issues</option>
+        <option value="Mental Health">Mental Health</option>
+      </select>
+
+      <label for="doctor">Select Doctor:</label>
+      <select id="doctor" name="doctor" required>
+       <option value="">--Select Doctor--</option>
+        <option value="Doctor for Fever">Doctor for Fever</option>
+        <option value="Doctor for Cold">Doctor for Cold</option>
+        <option value="Doctor for Cough">Doctor for Cough</option>
+        <option value="Doctor for Headache">Doctor for Headache</option>
+        <option value="Doctor for Back Pain">Doctor for Back Pain</option>
+        <option value="Doctor for Stomach Ache">Doctor for Stomach Ache</option>
+        <option value="Doctor for Diabetes">Doctor for Diabetes</option>
+        <option value="Doctor for Hypertension">Doctor for Hypertension</option>
+        <option value="Doctor for Asthma">Doctor for Asthma</option>
+        <option value="Doctor for Allergies">Doctor for Allergies</option>
+        <option value="Doctor for Arthritis">Doctor for Arthritis</option>
+        <option value="Doctor for Skin Problem">Doctor for Skin Problem</option>
+        <option value="Doctor for Cardiac Issues">Doctor for Cardiac Issues</option>
+        <option value="Doctor for Mental Health">Doctor for Mental Health</option>
+      </select>
+
+      <label for="appointmentDate">Appointment Date:</label>
+      <input type="date" id="appointmentDate" name="appointmentDate" required>
+
+      <label for="appointmentTime">Appointment Time:</label>
+      <select id="appointmentTime" name="appointmentTime" required>
+       <option value="">--Select Time--</option>
+        <option value="10:00 AM">10:00 AM</option>
+        <option value="11:00 AM">11:00 AM</option>
+        <option value="01:00 PM">01:00 PM</option>
+        <option value="03:00 PM">03:00 PM</option>
+      </select>
+
+      <button type="submit">Book Appointment</button>
+      <div class="message" id="message"></div>
+    </form>
+  </div>
+
+  <!-- Receipt Section -->
+  <div class="receipt-page" id="receiptPage">
+    <div class="receipt-header">
+      <div class="title">Appointment Receipt</div>
+      <div class="bar"></div>
+    </div>
+
+    <div>
+      <h3>Invoice To:</h3>
+      <p><strong>Name:</strong> <span id="rFullName"></span></p>
+      <p><strong>Email:</strong> <span id="rEmail"></span></p>
+      <p><strong>Date:</strong> <span id="rDate"></span></p>
+      <p><strong>Time:</strong> <span id="rTime"></span></p>
+      <p><strong>Queue ID:</strong> <span id="queueId"></span></p>
+    </div>
+
+    <h3 style="margin-top: 40px;">Appointment Details</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Health Problem</th>
+          <th>Assigned Doctor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td id="rHealthProblem"></td>
+          <td id="rDoctor"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="confirmation">
+      <div>Appointment Confirmed</div>
+    </div>
+  </div>
+
+  <!-- <script>
+    const form = document.getElementById('appointmentForm');
+    const messageDiv = document.getElementById('message');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const fullName = document.getElementById('fullName').value;
+      const email = document.getElementById('email').value;
+      const healthProblem = document.getElementById('healthProblem').value;
+      const doctor = document.getElementById('doctor').value;
+      const date = document.getElementById('appointmentDate').value;
+      const time = document.getElementById('appointmentTime').value;
+
+      if (healthProblem === doctor.replace("Doctor for ", "")) {
+        const queueId = 'QID' + Math.floor(100000 + Math.random() * 900000);
+
+        document.getElementById('formContainer').style.display = 'none';
+        document.getElementById('receiptPage').style.display = 'block';
+
+        document.getElementById('rFullName').innerText = fullName;
+        document.getElementById('rEmail').innerText = email;
+        document.getElementById('rHealthProblem').innerText = healthProblem;
+        document.getElementById('rDoctor').innerText = doctor;
+        document.getElementById('rDate').innerText = date;
+        document.getElementById('rTime').innerText = time;
+        document.getElementById('queueId').innerText = queueId;
+      } else {
+        messageDiv.textContent = 'Error: Selected Doctor does not match the Health Problem!';
+        messageDiv.style.color = 'red';
+      }
+    });
+  </script> -->
+  <script>
+    const form = document.getElementById('appointmentForm');
+    const messageDiv = document.getElementById('message');
+  
+    // Arrays for random selection
+    const hospitals = [
+  "CityCare Hospital", "LifeLine Medical Center", "Green Valley Hospital", "Hope Health Clinic", 
+  "Sunshine Hospital", "Silver Oak Hospital", "MediCare Health Center", "Rainbow Medical Institute", 
+  "Crystal Clear Hospital", "Eagleview Medical Center", "Prime Health Hospital", "TranquilCare Clinic", 
+  "Skyline Medical Center", "RoyalWell Hospital", "Serenity Health Center", "BlueCross Medical Center", 
+  "Golden Coast Hospital", "Heritage Healthcare Clinic", "BrightStar Hospital", "Medilife Clinic", 
+  "MountainView Hospital", "WestPark Medical Center", "CarePlus Hospital", "Grace Medical Clinic", 
+  "Vitality Health Center", "Pioneer Medical Center", "Sunrise Health Clinic", "StarCare Medical Center", 
+  "Lifeline Healthcare Institute", "Optima Health Hospital", "Evergreen Care Center"
+];
+
+  const randomDoctors = [
+  "Dr. Anjali Mehta", "Dr. Rakesh Kumar", "Dr. Sara Thomas", "Dr. Vikram Iyer", "Dr. Neha Sharma", 
+  "Dr. Amit Verma", "Dr. Priya Patel", "Dr. Rajesh Gupta", "Dr. Harshdeep Singh", "Dr. Ritu Kapoor", 
+  "Dr. Shubham Pandey", "Dr. Neelam Singh", "Dr. Ankit Bansal", "Dr. Meenal Reddy", "Dr. Arun Kumar", 
+  "Dr. Sunita Sharma", "Dr. Karan Mehta", "Dr. Jyoti Verma", "Dr. Neeraj Malhotra", "Dr. Ashok Jain", 
+  "Dr. Anuradha Kapoor", "Dr. Manish Joshi", "Dr. Suman Kumar", "Dr. Pooja Arora", "Dr. Sanjay Gupta", 
+  "Dr. Deepika Agarwal", "Dr. Vineet Choudhary", "Dr. Seema Rani", "Dr. Rahul Gupta", "Dr. Sheetal Arora", 
+  "Dr. Gaurav Yadav"
+];
+
+  
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+  
+      const fullName = document.getElementById('fullName').value;
+      const email = document.getElementById('email').value;
+      const healthProblem = document.getElementById('healthProblem').value;
+      const doctor = document.getElementById('doctor').value;
+      const date = document.getElementById('appointmentDate').value;
+      const time = document.getElementById('appointmentTime').value;
+  
+      if (healthProblem === doctor.replace("Doctor for ", "")) {
+        const queueId = 'QID' + Math.floor(100000 + Math.random() * 900000);
+  
+        // Generate random hospital and doctor
+        const randomHospital = hospitals[Math.floor(Math.random() * hospitals.length)];
+        const assignedDoctor = randomDoctors[Math.floor(Math.random() * randomDoctors.length)];
+  
+        document.getElementById('formContainer').style.display = 'none';
+        document.getElementById('receiptPage').style.display = 'block';
+  
+        document.getElementById('rFullName').innerText = fullName;
+        document.getElementById('rEmail').innerText = email;
+        document.getElementById('rHealthProblem').innerText = healthProblem;
+        document.getElementById('rDoctor').innerText = assignedDoctor;
+        document.getElementById('rDate').innerText = date;
+        document.getElementById('rTime').innerText = time;
+        document.getElementById('queueId').innerText = queueId;
+  
+        // Add hospital to receipt
+        const hospitalPara = document.createElement("p");
+        hospitalPara.innerHTML = `<strong>Hospital:</strong> ${randomHospital}`;
+        document.querySelector(".receipt-page > div").appendChild(hospitalPara);
+      } else {
+        messageDiv.textContent = 'Error: Selected Doctor does not match the Health Problem!';
+        messageDiv.style.color = 'red';
+      }
+    });
+  </script>
+  
+
+</body>
+</html>
+

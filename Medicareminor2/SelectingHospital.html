@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Appointment Finder</title>
+    <style>
+        /* General Reset */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f9f9f9;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            height: 100px;
+            resize: none;
+        }
+
+        iframe {
+            margin-top: 15px;
+            width: 100%;
+            height: 300px;
+            border: 0;
+            border-radius: 8px;
+        }
+
+        /* Footer Section */
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .help-section {
+            max-width: 700px;
+            margin: auto;
+            text-align: left;
+        }
+
+        .help-section ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .help-section li {
+            margin: 8px 0;
+        }
+
+        /* Book Appointment Button */
+        .book-appointment-btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background-color: #007bff;
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        .book-appointment-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Doctor Appointment Finder</h1>
+    <p>Find Doctors and Hospitals Nearby</p>
+</header>
+
+<div class="container">
+    <h2>Book Your Appointment</h2>
+
+    <!-- State Dropdown -->
+    <label for="state">Select State:</label>
+    <select id="state">
+        <option value="">--Select State--</option>
+        <option value="Tamil Nadu">Tamil Nadu</option>
+        <option value="Andhra Pradesh">Andhra Pradesh</option>
+        <option value="Telangana">Telangana</option>
+        <option value="Kerala">Kerala</option>
+        <option value="Karnataka">Karnataka</option>
+    </select>
+
+    <!-- Area Dropdown -->
+    <label for="area">Select Area:</label>
+    <select id="area">
+        <option value="">--Select Area--</option>
+    </select>
+
+    <!-- Hospital Dropdown -->
+    <label for="hospital">Select Hospital:</label>
+    <select id="hospital">
+        <option value="">--Select Hospital--</option>
+    </select>
+
+    <label for="appointment-date">Select Appointment Date:</label>
+    <input type="date" id="appointment-date"> 
+    
+    <!-- Address and Map -->
+    <label for="address">Hospital Address:</label>
+    <textarea id="address" readonly></textarea>
+
+    <iframe id="map" src="" title="Hospital Location"></iframe>
+
+    <!-- Book Appointment Button -->
+    <a href="book.html" class="book-appointment-btn">Book Appointment</a>
+</div>
+
+<footer>
+    <div class="container help-section">
+        <ul>
+            <li><strong>Emergency Medical Helpline:</strong> 102</li>
+            <li><strong>Ambulance Service:</strong> 108</li>
+        </ul>
+    </div>
+</footer>
+
+<script>
+    // Define areas and hospitals for each state
+    const data = {
+    "Tamil Nadu": {
+        "Chennai": [
+            { name: "Apollo Hospital", address: "Greams Road, Chennai", map: "https://www.google.com/maps?q=Apollo+Hospital+Chennai&output=embed" },
+            { name: "Fortis Malar Hospital", address: "Adyar, Chennai", map: "https://www.google.com/maps?q=Fortis+Malar+Hospital&output=embed" },
+            { name: "Sri Ramachandra Medical Centre", address: "Porur, Chennai", map: "https://www.google.com/maps?q=Sri+Ramachandra+Medical+Centre&output=embed" },
+            { name: "MIOT International", address: "Manapakkam, Chennai", map: "https://www.google.com/maps?q=MIOT+International&output=embed" },
+            { name: "Rajiv Gandhi Government General Hospital", address: "Park Town, Chennai", map: "https://www.google.com/maps?q=Rajiv+Gandhi+Government+General+Hospital&output=embed" }
+        ],
+        "Coimbatore": [
+            { name: "Kovai Medical Center", address: "Coimbatore", map: "https://www.google.com/maps?q=Kovai+Medical+Center&output=embed" },
+            { name: "Ganga Hospital", address: "Coimbatore", map: "https://www.google.com/maps?q=Ganga+Hospital+Coimbatore&output=embed" },
+            { name: "PSG Hospitals", address: "Coimbatore", map: "https://www.google.com/maps?q=PSG+Hospitals+Coimbatore&output=embed" },
+            { name: "Kovai Cancer Hospital", address: "Coimbatore", map: "https://www.google.com/maps?q=Kovai+Cancer+Hospital&output=embed" },
+            { name: "P. S. Hospital", address: "Coimbatore", map: "https://www.google.com/maps?q=P.+S.+Hospital+Coimbatore&output=embed" }
+        ],
+        "Madurai": [
+            { name: "Meenakshi Mission Hospital", address: "Madurai", map: "https://www.google.com/maps?q=Meenakshi+Mission+Hospital+Madurai&output=embed" },
+            { name: "Government Rajaji Hospital", address: "Madurai", map: "https://www.google.com/maps?q=Government+Rajaji+Hospital+Madurai&output=embed" },
+            { name: "Masonic Medical Centre", address: "Madurai", map: "https://www.google.com/maps?q=Masonic+Medical+Centre+Madurai&output=embed" },
+            { name: "Kamaraj Memorial Hospital", address: "Madurai", map: "https://www.google.com/maps?q=Kamaraj+Memorial+Hospital+Madurai&output=embed" },
+            { name: "Aishwarya Hospital", address: "Madurai", map: "https://www.google.com/maps?q=Aishwarya+Hospital+Madurai&output=embed" }
+        ],
+        "Salem": [
+            { name: "Sree Harshan Hospital", address: "Salem", map: "https://www.google.com/maps?q=Sree+Harshan+Hospital+Salem&output=embed" },
+            { name: "Sankar Hospital", address: "Salem", map: "https://www.google.com/maps?q=Sankar+Hospital+Salem&output=embed" },
+            { name: "Apollo Speciality Hospitals", address: "Salem", map: "https://www.google.com/maps?q=Apollo+Speciality+Hospitals+Salem&output=embed" },
+            { name: "KPS Hospital", address: "Salem", map: "https://www.google.com/maps?q=KPS+Hospital+Salem&output=embed" },
+            { name: "Sree Vijayalakshmi Hospital", address: "Salem", map: "https://www.google.com/maps?q=Sree+Vijayalakshmi+Hospital+Salem&output=embed" }
+        ],
+        "Trichy": [
+            { name: "Government Hospital", address: "Trichy", map: "https://www.google.com/maps?q=Government+Hospital+Trichy&output=embed" },
+            { name: "Kavery Medical Centre", address: "Trichy", map: "https://www.google.com/maps?q=Kavery+Medical+Centre+Trichy&output=embed" },
+            { name: "RMB Hospital", address: "Trichy", map: "https://www.google.com/maps?q=RMB+Hospital+Trichy&output=embed" },
+            { name: "Dr. Mahalingam Hospital", address: "Trichy", map: "https://www.google.com/maps?q=Dr.+Mahalingam+Hospital+Trichy&output=embed" },
+            { name: "PSG Hospital", address: "Trichy", map: "https://www.google.com/maps?q=PSG+Hospital+Trichy&output=embed" }
+        ],
+        // Add other areas here in the same structure
+    },
+    "Andhra Pradesh": {
+        "Vijayawada": [
+            { name: "Ramesh Hospital", address: "Vijayawada", map: "https://www.google.com/maps?q=Ramesh+Hospital+Vijayawada&output=embed" },
+            { name: "Aayush Hospital", address: "Vijayawada", map: "https://www.google.com/maps?q=Aayush+Hospital+Vijayawada&output=embed" },
+            { name: "Siddhartha Medical College Hospital", address: "Vijayawada", map: "https://www.google.com/maps?q=Siddhartha+Medical+College+Hospital+Vijayawada&output=embed" },
+            { name: "Lotus Hospital", address: "Vijayawada", map: "https://www.google.com/maps?q=Lotus+Hospital+Vijayawada&output=embed" },
+            { name: "Bharath Hospital", address: "Vijayawada", map: "https://www.google.com/maps?q=Bharath+Hospital+Vijayawada&output=embed" }
+        ],
+        "Visakhapatnam": [
+            { name: "Care Hospital", address: "Visakhapatnam", map: "https://www.google.com/maps?q=Care+Hospital+Visakhapatnam&output=embed" },
+            { name: "Global Hospital", address: "Visakhapatnam", map: "https://www.google.com/maps?q=Global+Hospital+Visakhapatnam&output=embed" },
+            { name: "Apollo Hospital", address: "Visakhapatnam", map: "https://www.google.com/maps?q=Apollo+Hospital+Visakhapatnam&output=embed" },
+            { name: "King George Hospital", address: "Visakhapatnam", map: "https://www.google.com/maps?q=King+George+Hospital+Visakhapatnam&output=embed" },
+            { name: "St. Joseph's Hospital", address: "Visakhapatnam", map: "https://www.google.com/maps?q=St.+Joseph's+Hospital+Visakhapatnam&output=embed" }
+        ],
+        "Guntur": [
+            { name: "Guntur General Hospital", address: "Guntur", map: "https://www.google.com/maps?q=Guntur+General+Hospital+Guntur&output=embed" },
+            { name: "Sri Lakshmi Hospital", address: "Guntur", map: "https://www.google.com/maps?q=Sri+Lakshmi+Hospital+Guntur&output=embed" },
+            { name: "Aastha Hospital", address: "Guntur", map: "https://www.google.com/maps?q=Aastha+Hospital+Guntur&output=embed" },
+            { name: "Vijaya Hospital", address: "Guntur", map: "https://www.google.com/maps?q=Vijaya+Hospital+Guntur&output=embed" },
+            { name: "Brahmananda Hospital", address: "Guntur", map: "https://www.google.com/maps?q=Brahmananda+Hospital+Guntur&output=embed" }
+        ],
+        "Nellore": [
+            { name: "Nellore General Hospital", address: "Nellore", map: "https://www.google.com/maps?q=Nellore+General+Hospital+Nellore&output=embed" },
+            { name: "Sreeja Hospital", address: "Nellore", map: "https://www.google.com/maps?q=Sreeja+Hospital+Nellore&output=embed" },
+            { name: "Krishna Hospital", address: "Nellore", map: "https://www.google.com/maps?q=Krishna+Hospital+Nellore&output=embed" },
+            { name: "Sri Venkateswara Hospital", address: "Nellore", map: "https://www.google.com/maps?q=Sri+Venkateswara+Hospital+Nellore&output=embed" },
+            { name: "Indira Gandhi Hospital", address: "Nellore", map: "https://www.google.com/maps?q=Indira+Gandhi+Hospital+Nellore&output=embed" }
+        ],
+        // Add other areas here in the same structure
+    },
+   
+    "Telangana": {
+        "Hyderabad": [
+            { name: "KIMS Hospital", address: "Hyderabad", map: "https://www.google.com/maps?q=KIMS+Hospital+Hyderabad&output=embed" },
+            { name: "Care Hospitals", address: "Hyderabad", map: "https://www.google.com/maps?q=Care+Hospitals+Hyderabad&output=embed" },
+            { name: "Apollo Hospitals", address: "Hyderabad", map: "https://www.google.com/maps?q=Apollo+Hospitals+Hyderabad&output=embed" },
+            { name: "Global Hospitals", address: "Hyderabad", map: "https://www.google.com/maps?q=Global+Hospitals+Hyderabad&output=embed" },
+            { name: "Yashoda Hospitals", address: "Hyderabad", map: "https://www.google.com/maps?q=Yashoda+Hospitals+Hyderabad&output=embed" }
+        ],
+        "Warangal": [
+            { name: "Warangal Hospital", address: "Warangal", map: "https://www.google.com/maps?q=Warangal+Hospital+Warangal&output=embed" },
+            { name: "Kakatiya Medical College Hospital", address: "Warangal", map: "https://www.google.com/maps?q=Kakatiya+Medical+College+Hospital+Warangal&output=embed" },
+            { name: "Vagdevi Hospital", address: "Warangal", map: "https://www.google.com/maps?q=Vagdevi+Hospital+Warangal&output=embed" },
+            { name: "Sree Lakshmi Hospital", address: "Warangal", map: "https://www.google.com/maps?q=Sree+Lakshmi+Hospital+Warangal&output=embed" },
+            { name: "Shree Hospitals", address: "Warangal", map: "https://www.google.com/maps?q=Shree+Hospitals+Warangal&output=embed" }
+        ],
+        "Nizamabad": [
+            { name: "Rajiv Gandhi Institute of Medical Sciences", address: "Nizamabad", map: "https://www.google.com/maps?q=Rajiv+Gandhi+Institute+of+Medical+Sciences+Nizamabad&output=embed" },
+            { name: "Nizamabad General Hospital", address: "Nizamabad", map: "https://www.google.com/maps?q=Nizamabad+General+Hospital+Nizamabad&output=embed" },
+            { name: "Nizamabad Multi Speciality Hospital", address: "Nizamabad", map: "https://www.google.com/maps?q=Nizamabad+Multi+Speciality+Hospital+Nizamabad&output=embed" },
+            { name: "Sri Laxmi Hospital", address: "Nizamabad", map: "https://www.google.com/maps?q=Sri+Laxmi+Hospital+Nizamabad&output=embed" },
+            { name: "Medwin Hospital", address: "Nizamabad", map: "https://www.google.com/maps?q=Medwin+Hospital+Nizamabad&output=embed" }
+        ],
+        "Karimnagar": [
+            { name: "Karimnagar General Hospital", address: "Karimnagar", map: "https://www.google.com/maps?q=Karimnagar+General+Hospital+Karimnagar&output=embed" },
+            { name: "Prathima Hospitals", address: "Karimnagar", map: "https://www.google.com/maps?q=Prathima+Hospitals+Karimnagar&output=embed" },
+            { name: "KIMS Karimnagar", address: "Karimnagar", map: "https://www.google.com/maps?q=KIMS+Karimnagar&output=embed" },
+            { name: "Raghavendra Hospital", address: "Karimnagar", map: "https://www.google.com/maps?q=Raghavendra+Hospital+Karimnagar&output=embed" },
+            { name: "Sree Lakshmi Hospital", address: "Karimnagar", map: "https://www.google.com/maps?q=Sree+Lakshmi+Hospital+Karimnagar&output=embed" }
+        ],
+        "Khammam": [
+            { name: "Khammam General Hospital", address: "Khammam", map: "https://www.google.com/maps?q=Khammam+General+Hospital+Khammam&output=embed" },
+            { name: "Sree Sairam Hospital", address: "Khammam", map: "https://www.google.com/maps?q=Sree+Sairam+Hospital+Khammam&output=embed" },
+            { name: "KIMS Khammam", address: "Khammam", map: "https://www.google.com/maps?q=KIMS+Khammam&output=embed" },
+            { name: "Vijaya Hospital", address: "Khammam", map: "https://www.google.com/maps?q=Vijaya+Hospital+Khammam&output=embed" },
+            { name: "Shankar Hospital", address: "Khammam", map: "https://www.google.com/maps?q=Shankar+Hospital+Khammam&output=embed" }
+        ]
+    },
+    "Kerala": {
+        "Thiruvananthapuram": [
+            { name: "Sree Chitra Tirunal Institute", address: "Thiruvananthapuram", map: "https://www.google.com/maps?q=Sree+Chitra+Tirunal+Institute+Thiruvananthapuram&output=embed" },
+            { name: "Lissie Hospital", address: "Thiruvananthapuram", map: "https://www.google.com/maps?q=Lissie+Hospital+Thiruvananthapuram&output=embed" },
+            { name: "VPS Lakeshore Hospital", address: "Thiruvananthapuram", map: "https://www.google.com/maps?q=VPS+Lakeshore+Hospital+Thiruvananthapuram&output=embed" },
+            { name: "KIMS Health", address: "Thiruvananthapuram", map: "https://www.google.com/maps?q=KIMS+Health+Thiruvananthapuram&output=embed" },
+            { name: "Trivandrum Medical College", address: "Thiruvananthapuram", map: "https://www.google.com/maps?q=Trivandrum+Medical+College+Thiruvananthapuram&output=embed" }
+        ],
+        "Kochi": [
+            { name: "Amrita Institute of Medical Sciences", address: "Kochi", map: "https://www.google.com/maps?q=Amrita+Institute+of+Medical+Sciences+Kochi&output=embed" },
+            { name: "Aster Medcity", address: "Kochi", map: "https://www.google.com/maps?q=Aster+Medcity+Kochi&output=embed" },
+            { name: "Ernakulam Medical Center", address: "Kochi", map: "https://www.google.com/maps?q=Ernakulam+Medical+Center+Kochi&output=embed" },
+            { name: "Mammootty's Care Clinic", address: "Kochi", map: "https://www.google.com/maps?q=Mammootty's+Care+Clinic+Kochi&output=embed" },
+            { name: "Kochi Medical College", address: "Kochi", map: "https://www.google.com/maps?q=Kochi+Medical+College+Kochi&output=embed" }
+        ],
+        "Kozhikode": [
+            { name: "Baby Memorial Hospital", address: "Kozhikode", map: "https://www.google.com/maps?q=Baby+Memorial+Hospital+Kozhikode&output=embed" },
+            { name: "Kozhikode Medical College", address: "Kozhikode", map: "https://www.google.com/maps?q=Kozhikode+Medical+College+Kozhikode&output=embed" },
+            { name: "Malabar Cancer Center", address: "Kozhikode", map: "https://www.google.com/maps?q=Malabar+Cancer+Center+Kozhikode&output=embed" },
+            { name: "Mehru Hospital", address: "Kozhikode", map: "https://www.google.com/maps?q=Mehru+Hospital+Kozhikode&output=embed" },
+            { name: "MIMS Hospital", address: "Kozhikode", map: "https://www.google.com/maps?q=MIMS+Hospital+Kozhikode&output=embed" }
+        ],
+        "Thrissur": [
+            { name: "Little Flower Hospital", address: "Thrissur", map: "https://www.google.com/maps?q=Little+Flower+Hospital+Thrissur&output=embed" },
+            { name: "Amala Institute of Medical Sciences", address: "Thrissur", map: "https://www.google.com/maps?q=Amala+Institute+of+Medical+Sciences+Thrissur&output=embed" },
+            { name: "Thrissur Medical College", address: "Thrissur", map: "https://www.google.com/maps?q=Thrissur+Medical+College+Thrissur&output=embed" },
+            { name: "Holy Cross Hospital", address: "Thrissur", map: "https://www.google.com/maps?q=Holy+Cross+Hospital+Thrissur&output=embed" },
+            { name: "Mother Hospital", address: "Thrissur", map: "https://www.google.com/maps?q=Mother+Hospital+Thrissur&output=embed" }
+        ],
+        "Alappuzha": [
+            { name: "Alappuzha District Hospital", address: "Alappuzha", map: "https://www.google.com/maps?q=Alappuzha+District+Hospital+Alappuzha&output=embed" },
+            { name: "Karuna Hospital", address: "Alappuzha", map: "https://www.google.com/maps?q=Karuna+Hospital+Alappuzha&output=embed" },
+            { name: "Rajagiri Hospital", address: "Alappuzha", map: "https://www.google.com/maps?q=Rajagiri+Hospital+Alappuzha&output=embed" },
+            { name: "Amrita Institute of Medical Sciences", address: "Alappuzha", map: "https://www.google.com/maps?q=Amrita+Institute+of+Medical+Sciences+Alappuzha&output=embed" },
+            { name: "Alappuzha Medical College", address: "Alappuzha", map: "https://www.google.com/maps?q=Alappuzha+Medical+College+Alappuzha&output=embed" }
+        ]
+    },
+    "Karnataka": {
+        "Bengaluru": [
+            { name: "Bangalore Hospital", address: "Bengaluru", map: "https://www.google.com/maps?q=Bangalore+Hospital+Bengaluru&output=embed" },
+            { name: "Manipal Hospital", address: "Bengaluru", map: "https://www.google.com/maps?q=Manipal+Hospital+Bengaluru&output=embed" },
+            { name: "Fortis La Femme", address: "Bengaluru", map: "https://www.google.com/maps?q=Fortis+La+Femme+Bengaluru&output=embed" },
+            { name: "Narayana Health", address: "Bengaluru", map: "https://www.google.com/maps?q=Narayana+Health+Bengaluru&output=embed" },
+            { name: "Sakra Premium Clinic", address: "Bengaluru", map: "https://www.google.com/maps?q=Sakra+Premium+Clinic+Bengaluru&output=embed" }
+        ],
+        "Mysore": [
+            { name: "KRS Hospital", address: "Mysore", map: "https://www.google.com/maps?q=KRS+Hospital+Mysore&output=embed" },
+            { name: "JSS Hospital", address: "Mysore", map: "https://www.google.com/maps?q=JSS+Hospital+Mysore&output=embed" },
+            { name: "Mysore Medical College", address: "Mysore", map: "https://www.google.com/maps?q=Mysore+Medical+College+Mysore&output=embed" },
+            { name: "Sree Sudha Hospital", address: "Mysore", map: "https://www.google.com/maps?q=Sree+Sudha+Hospital+Mysore&output=embed" },
+            { name: "Kavery Hospital", address: "Mysore", map: "https://www.google.com/maps?q=Kavery+Hospital+Mysore&output=embed" }
+        ],
+        "Mangalore": [
+            { name: "KMC Hospital", address: "Mangalore", map: "https://www.google.com/maps?q=KMC+Hospital+Mangalore&output=embed" },
+            { name: "Father Muller Medical College Hospital", address: "Mangalore", map: "https://www.google.com/maps?q=Father+Muller+Medical+College+Hospital+Mangalore&output=embed" },
+            { name: "Tejaswini Hospital", address: "Mangalore", map: "https://www.google.com/maps?q=Tejaswini+Hospital+Mangalore&output=embed" },
+            { name: "A.J. Hospital", address: "Mangalore", map: "https://www.google.com/maps?q=A.J.+Hospital+Mangalore&output=embed" },
+            { name: "Mangalore Hospital & Research Centre", address: "Mangalore", map: "https://www.google.com/maps?q=Mangalore+Hospital+%26+Research+Centre+Mangalore&output=embed" }
+        ],
+        "Hubli": [
+            { name: "KLE Hospital", address: "Hubli", map: "https://www.google.com/maps?q=KLE+Hospital+Hubli&output=embed" },
+            { name: "Sandeep Hospital", address: "Hubli", map: "https://www.google.com/maps?q=Sandeep+Hospital+Hubli&output=embed" },
+            { name: "Shree Hospital", address: "Hubli", map: "https://www.google.com/maps?q=Shree+Hospital+Hubli&output=embed" },
+            { name: "Hubli Cancer Centre", address: "Hubli", map: "https://www.google.com/maps?q=Hubli+Cancer+Centre+Hubli&output=embed" },
+            { name: "KIMS Hubli", address: "Hubli", map: "https://www.google.com/maps?q=KIMS+Hubli&output=embed" }
+        ]
+    }
+
+
+    // Add data for other states and areas as needed
+};
+
+
+    const stateSelect = document.getElementById('state');
+    const areaSelect = document.getElementById('area');
+    const hospitalSelect = document.getElementById('hospital');
+    const addressTextarea = document.getElementById('address');
+    const mapIframe = document.getElementById('map');
+
+    // Populate areas when a state is selected
+    stateSelect.addEventListener('change', () => {
+        const state = stateSelect.value;
+        areaSelect.innerHTML = '<option value="">--Select Area--</option>';
+        hospitalSelect.innerHTML = '<option value="">--Select Hospital--</option>';
+        addressTextarea.value = '';
+        mapIframe.src = '';
+
+        if (state && data[state]) {
+            Object.keys(data[state]).forEach(area => {
+                const option = document.createElement('option');
+                option.value = area;
+                option.textContent = area;
+                areaSelect.appendChild(option);
+            });
+        }
+    });
+
+    // Populate hospitals when an area is selected
+    areaSelect.addEventListener('change', () => {
+        const state = stateSelect.value;
+        const area = areaSelect.value;
+        hospitalSelect.innerHTML = '<option value="">--Select Hospital--</option>';
+        addressTextarea.value = '';
+        mapIframe.src = '';
+
+        if (state && area && data[state][area]) {
+            data[state][area].forEach((hospital, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = hospital.name;
+                hospitalSelect.appendChild(option);
+            });
+        }
+    });
+
+    // Display hospital details and map when a hospital is selected
+    hospitalSelect.addEventListener('change', () => {
+        const state = stateSelect.value;
+        const area = areaSelect.value;
+        const hospitalIndex = hospitalSelect.value;
+
+        if (state && area && hospitalIndex !== "") {
+            const hospital = data[state][area][hospitalIndex];
+            addressTextarea.value = `Address: ${hospital.address}`;
+            mapIframe.src = hospital.map;
+        } else {
+            addressTextarea.value = '';
+            mapIframe.src = '';
+        }
+    });
+</script>
+
+</body>
+</html>

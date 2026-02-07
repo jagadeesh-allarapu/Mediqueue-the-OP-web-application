@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Treat Diabetes To Avoid Heart Surgery</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #ADD8E6;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      color: #004080;
+      font-size: 2.5rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background-color: white;
+      border-left: 6px solid #00BFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .card h2 {
+      color: #00BFFF;
+      margin-top: 0;
+    }
+
+    .card p {
+      margin-bottom: 1em;
+    }
+
+    footer {
+      background-color: #ADD8E6;
+      color: #000;
+      text-align: center;
+      padding: 10px;
+      margin-top: 40px;
+    }
+
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #00BFFF;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    #backToTop:hover {
+      background-color: #007acc;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Treat Diabetes To Avoid Heart Surgery</h1>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>Understanding the Link Between Diabetes and Heart Disease</h2>
+      <p>Diabetes, especially when uncontrolled, significantly increases the risk of cardiovascular disease. High blood sugar levels can damage blood vessels and the nerves that control the heart, leading to complications that may require surgery if left untreated.</p>
+
+      <h2>Why Early Treatment Matters</h2>
+      <p>Managing blood sugar through lifestyle changes, medication, and regular monitoring can dramatically reduce the risk of heart complications. Early intervention helps prevent plaque buildup in arteries, known as atherosclerosis, which is a major cause of heart attacks and surgeries like bypass or stenting.</p>
+
+      <h2>Effective Prevention Strategies</h2>
+      <ul>
+        <li>Maintain a balanced, low-sugar diet</li>
+        <li>Engage in regular physical activity</li>
+        <li>Monitor blood glucose levels consistently</li>
+        <li>Follow prescribed medication regimens</li>
+        <li>Control blood pressure and cholesterol</li>
+      </ul>
+
+      <h2>Medical Support and Monitoring</h2>
+      <p>Regular checkups with endocrinologists and cardiologists ensure early detection of potential issues. Routine ECGs, stress tests, and blood tests can detect problems before they become critical.</p>
+
+      <h2>Conclusion</h2>
+      <p>Proactively treating diabetes is not just about avoiding insulin dependence—it's a crucial step in preventing severe complications like heart surgery. With proper management and lifestyle habits, diabetic patients can lead heart-healthy lives.</p>
+    </div>
+  </div>
+
+  <button id="backToTop" onclick="scrollToTop()">↑ Top</button>
+
+  <footer>
+    <p>&copy; 2025 MEDIQUEUE. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Show the Back to Top button when user scrolls
+    window.onscroll = function() {
+      const button = document.getElementById('backToTop');
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        button.style.display = 'block';
+      } else {
+        button.style.display = 'none';
+      }
+    };
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>

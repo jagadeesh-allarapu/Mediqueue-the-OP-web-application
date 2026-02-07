@@ -1,0 +1,3135 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKL Auction Game</title>
+    <style>
+        /* PKL Auction Game - Dark Blue Theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1128 0%, #1e3a5f 50%, #2c5aa0 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        #app {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #e74c3c, #c0392b, #8e44ad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: #f1c40f;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #3498db;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        /* Cards and Containers */
+        #team-selection,
+        #auction-controls,
+        #my-squad,
+        #current-player,
+        #team-budgets,
+        #squads-view,
+        #auction-status {
+            background: rgba(231, 76, 60, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(241, 196, 15, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        #team-selection:hover,
+        #auction-controls:hover,
+        #my-squad:hover,
+        #current-player:hover,
+        #team-budgets:hover,
+        #squads-view:hover,
+        #auction-status:hover {
+            border-color: rgba(241, 196, 15, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Form Elements */
+        select {
+            background: rgba(44, 62, 80, 0.8);
+            color: #ffffff;
+            border: 2px solid #e74c3c;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            width: 100%;
+            max-width: 300px;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+        }
+
+        select option {
+            background: #2c3e50;
+            color: #ffffff;
+        }
+
+        /* Buttons */
+        button {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            margin: 5px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        button:hover:not(:disabled) {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.6);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(231, 76, 60, 0.4);
+        }
+
+        button:disabled {
+            background: rgba(149, 165, 166, 0.5);
+            color: rgba(255, 255, 255, 0.5);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Special Button Styles */
+        #bid-btn {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        #bid-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.6);
+        }
+
+        #skip-btn {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        #skip-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #f1c40f, #f39c12);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
+        }
+
+        /* Player Info and Bidding Section */
+        #player-info {
+            background: rgba(44, 62, 80, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+
+        #bidding-section {
+            background: rgba(231, 76, 60, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(241, 196, 15, 0.3);
+        }
+
+        #current-bid {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3498db;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        #highest-bidder {
+            font-weight: bold;
+            color: #2ecc71;
+        }
+
+        #bid-status {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f1c40f;
+            background: rgba(243, 156, 18, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #f1c40f;
+        }
+
+        /* My Squad Section */
+        #my-team-info {
+            background: rgba(231, 76, 60, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid rgba(241, 196, 15, 0.3);
+        }
+
+        #my-players-list div {
+            background: rgba(44, 62, 80, 0.4);
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        #my-players-list div:hover {
+            background: rgba(44, 62, 80, 0.6);
+            transform: translateX(5px);
+        }
+
+        /* Budget Display */
+        #budget-display div {
+            background: rgba(44, 62, 80, 0.4);
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        #budget-display div:hover {
+            background: rgba(44, 62, 80, 0.6);
+            transform: translateX(3px);
+        }
+
+        /* Squads View */
+        #all-squads div {
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid rgba(241, 196, 15, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        #all-squads div:hover {
+            border-color: rgba(241, 196, 15, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        #all-squads ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        #all-squads li {
+            background: rgba(44, 62, 80, 0.3);
+            margin: 5px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        #all-squads li:hover {
+            background: rgba(44, 62, 80, 0.5);
+            transform: translateX(5px);
+        }
+
+        #all-squads hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e74c3c, transparent);
+            margin: 20px 0;
+        }
+
+        /* Auction Status */
+        #auction-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(44, 62, 80, 0.3);
+            border: 2px solid #e74c3c;
+        }
+
+        #auction-status p {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        #auction-status span {
+            color: #f1c40f;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #app {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            button {
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            #auction-status {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            #budget-display div {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #team-selection,
+        #auction-controls,
+        #my-squad,
+        #current-player,
+        #team-budgets,
+        #squads-view,
+        #auction-status {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(44, 62, 80, 0.2);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+        }
+        
+        #message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+<body>
+    <div id="app">
+        <h1>PKL Auction Game 2025</h1>
+        <div id="message-box"></div>
+        
+        <div id="team-selection">
+            <h3>Choose Your Team:</h3>
+            <select id="player-team" onchange="selectTeam()">
+                <option value="">Select Team</option>
+                <option value="BB">Bengaluru Bulls</option>
+                <option value="BW">Bengal Warriorz</option>
+                <option value="PP">Patna Pairtes</option>
+                <option value="TT">Tamil Thalaivas</option>
+                <option value="DDKC">Dabang Delhi K.C.</option>
+                <option value="GG">Gujarat Giants</option>
+                <option value="HS">Haryana Steelers</option>
+                <option value="JPP">Jaipur Pink Panthers</option>
+                <option value="PP">Puneri Paltan</option>
+                <option value="TT">Telugu Titans</option>
+                <option value="UM">U Mumba</option>
+                <option value="UPY">UP Yoddhas</option>
+            </select>
+        </div>
+        
+        <div id="auction-controls">
+            <button onclick="startAuction()" id="start-btn" disabled>Start Auction</button>
+            <button onclick="viewSquads()">View All Squads</button>
+            <button onclick="resetAuction()">Reset Auction</button>
+        </div>
+
+        <div id="my-squad" style="display: none;">
+            <h2>My Squad</h2>
+            <div id="my-team-info">
+                <h3 id="my-team-name"></h3>
+                <p><strong>Budget Remaining:</strong> ₹<span id="my-budget">450.0</span> L</p>
+                <p><strong>Players:</strong> <span id="my-player-count">0</span></p>
+                <div id="my-players-list"></div>
+            </div>
+        </div>
+
+        <div id="current-player" style="display: none;">
+            <h2>Current Player</h2>
+            <div id="player-info"></div>
+            <div id="bidding-section">
+                <h3>Current Bid: ₹<span id="current-bid">10.0</span> L</h3>
+                <p>Highest Bidder: <span id="highest-bidder">None</span></p>
+                <div id="auto-bid-info">
+                    <p id="bid-status">Auto-bidding in progress...</p>
+                </div>
+                <div id="player-controls">
+                    <button onclick="playerBid()" id="bid-btn">Place Bid</button>
+                    <button onclick="skipBidding()" id="skip-btn">Skip This Player</button>
+                </div>
+                <button onclick="nextPlayer()" id="next-btn" style="display: none;">Continue to Next Player</button>
+            </div>
+        </div>
+
+        <div id="team-budgets">
+            <h3>Team Budgets</h3>
+            <div id="budget-display"></div>
+        </div>
+
+        <div id="squads-view" style="display: none;">
+            <h2>All Team Squads</h2>
+            <div id="all-squads"></div>
+        </div>
+
+        <div id="auction-status">
+            <p>Players Remaining: <span id="players-remaining">150</span></p>
+            <p>Current Player: <span id="current-player-number">0</span> / 150</p>
+        </div>
+    </div>
+
+    <script>
+        // Game state
+        let gameState = {
+            currentPlayerIndex: 0,
+            currentBid: 10.0,
+            highestBidder: null,
+            auctionStarted: false,
+            playerTeam: null,
+            biddingActive: false,
+            autoBidTimeout: null
+        };
+
+        const messageBox = document.getElementById('message-box');
+        const showMessage = (msg, duration = 3000) => {
+            messageBox.textContent = msg;
+            messageBox.style.display = 'block';
+            messageBox.style.opacity = 1;
+            setTimeout(() => {
+                messageBox.style.opacity = 0;
+                setTimeout(() => {
+                    messageBox.style.display = 'none';
+                }, 300);
+            }, duration);
+        };
+
+        // Teams with a realistic budget for a PKL auction (450 Lakhs = 4.5 Cr)
+        let teams = {
+            'BB': { name: 'Bengaluru Bulls', budget: 750.0, players: [] },
+            'BW': { name: 'Bengal Warriorz', budget: 750.0, players: [] },
+            'PP': { name: 'Patna Pairtes', budget: 750.0, players: [] },
+            'TT': { name: 'Tamil Thalaivas', budget: 750.0, players: [] },
+            'DDKC': { name: 'Dabang Delhi K.C.', budget: 750.0, players: [] },
+            'GG': { name: 'Gujarat Giants', budget: 750.0, players: [] },
+            'HS': { name: 'Haryana Steelers', budget: 750.0, players: [] },
+            'JPP': { name: 'Jaipur Pink Panthers', budget: 750.0, players: [] },
+            'PP': { name: 'Puneri Paltan', budget: 750.0, players: [] },
+            'TT': { name: 'Telugu Titans', budget: 750.0, players: [] },
+            'UM': { name: 'U Mumba', budget: 750.0, players: [] },
+            'UPY': { name: 'UP Yoddhas', budget: 750.0, players: [] },
+        };
+        
+        // A maximum bid cap to prevent players from going over a certain price
+        const MAX_BID_CAP = 299.0;
+
+        // Authentic list of top players from the PKL 2024 season
+        let players = [
+            // Top Tier 'Star' Players
+            { name: 'Pardeep Narwal', role: 'Raider', basePrice: 20.0, category: 'Premium' },
+            { name: 'Pawan Sehrawat', role: 'Raider', basePrice: 20.0, category: 'Star' },
+            { name: 'Naveen Kumar', role: 'Raider', basePrice: 20.0, category: 'Premium' },
+             { name: 'Aslam Inamdar', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+            { name: 'Mohammadreza Shadloui', role: 'All-Rounder', basePrice: 20.0, category: 'Star' },
+            { name: 'Fazel Atrachali', role: 'Defender', basePrice: 5.0, category: 'Premium' },
+            { name: 'Arjun Deshwal', role: 'Raider', basePrice: 20.0, category: 'Star' },
+            { name: 'Siddharth Desai', role: 'Raider', basePrice: 20.0, category: 'Premium' },
+            { name: 'Maninder Singh', role: 'Raider', basePrice: 20.0, category: 'Premium' },
+           { name: 'Bharat Hooda', role: 'Raider', basePrice: 20.0, category: 'Premium' },
+            { name: 'Abhinesh Nadarajan', role: 'Defender', basePrice: 15.0, category: 'Regular' },
+            { name: 'Aditya Shinde', role: 'All-Rounder', basePrice: 20.0, category: 'Premium' },
+            { name: 'Vijay Malik', role: 'All-Rounder', basePrice: 20.0, category: 'Premium' },
+            { name: 'Jaideep kuldip dahiya', role: 'Defender', basePrice: 20.0, category: 'Premium' },
+            { name: 'Mohit Goyat', role: 'Raider', basePrice: 10.0, category: 'Premium' }, 
+            { name: 'Ashish Malik', role: 'Raider', basePrice: 10.0, category: 'Regular' },
+            { name: 'Surender Gill', role: 'Raider', basePrice: 20.0, category: 'Star' },
+            { name: 'Ashu Malik', role: 'Raider', basePrice: 20.0, category: 'Star' },
+            
+
+            // 'Premium' Players
+             { name: 'Prvesh Bainswal', role: 'Defender', basePrice: 10.0, category: 'Regular' },
+            { name: 'Shubam Shinde', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+            { name: 'Sunil Kumar', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+            { name: 'Vishal Bhardwaj', role: 'Defender', basePrice: 10.0, category: 'Regular' },
+            { name: 'Guman Singh', role: 'Raider', basePrice: 10.0, category: 'Regular' },
+            
+            
+    // Raiders
+   
+    { name: 'Vinay Redhu', role: 'Raider', basePrice: 10.0, category: 'Regular' },
+    { name: 'Chetan Sahu', role: 'Raider', basePrice: 5.0, category: 'Regular' },
+    { name: 'Prafull Zaware', role: 'Raider', basePrice: 5.0, category: 'Regular' },
+    { name: 'Omkar R. More', role: 'Raider', basePrice: 10.0, category: 'Regular' },
+    { name: 'G. Hanumatray', role: 'Raider', basePrice: 10.0, category: 'Regular' },
+    { name: 'Ashish Narwal', role: 'Raider', basePrice: 5.0, category: 'Regular' },
+    { name: 'Armaan', role: 'Raider', basePrice: 10.0, category: 'Regular' },
+    
+    // Defenders
+    
+    { name: 'Mohit', role: 'Defender', basePrice: 10.0, category: 'Regular' },
+    { name: 'Ankit', role: 'Defender', basePrice: 10.0, category: 'Regular' },
+    { name: 'Avi Duhan', role: 'Defender', basePrice: 10.0, category: 'Regular' },
+    { name: 'Bharat Hooda', role: 'Raider', basePrice: 20.0, category: 'Premium' },
+    { name: 'Siddharth', role: 'Defender', basePrice: 10.0, category: 'Regular' },
+    { name: 'Sandeep Dhull', role: 'Defender', basePrice: 10.0, category: 'Regular' },
+    { name: 'Shankar Gadai', role: 'Defender', basePrice: 10.0, category: 'Regular' },
+    
+    // All-Rounders
+    { name: 'Shankar Gadai', role: 'All-Rounder', basePrice: 10.0, category: 'Regular' },
+    { name: 'Ajit Pawar', role: 'All-Rounder', basePrice: 10.0, category: 'Regular' },
+
+           
+            { name: 'Ajay Thakur', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+            { name: 'Rahul Chaudhari', role: 'Raider', basePrice: 10.0, category: 'Regular' },
+            // Bengal Warriorz
+
+{ name: 'Jang Kun Lee', role: 'Raider', basePrice: 20.0, category: 'Premium' },
+{ name: 'Bharat Hooda', role: 'Raider', basePrice: 20.0, category: 'Premium' },
+{ name: 'Ashish Narwal', role: 'Raider', basePrice: 20.0, category: 'Regular' },
+{ name: 'Himanshu', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Sushil Kambrekar', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Vishwas S', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Manprit', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Punit Kumar', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Rachit Kumar', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Omid Khojasteh Mohammadshah', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Deepak Hooda', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+            { name: 'Mahender Singh', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+            { name: 'Surjeet Singh', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+
+{ name: 'Nitesh Kumar', role: 'Defender', basePrice: 20.0, category: 'Star' },
+{ name: 'Mayur Jagannath Kadam', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Yash Malik', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Manjeet', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Deep Kumar', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Amandeep', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Ankit', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Sandeep', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Harander', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Parteek', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Ashish', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+
+{ name: 'Moolchandra Singh', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+{ name: 'Shivansh Thakur', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+
+// Bengaluru Bulls
+{ name: 'Akash Santosh Shinde', role: 'Raider', basePrice: 20.0, category: 'Star' },
+{ name: 'Manjeet', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Pankaj', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Pirati Srisivatejesh', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Ganesha B. Hanamantagol', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Aashish Malik', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Shubham Bitake', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Mahipal', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+
+{ name: 'Lucky Kumar', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Deepak S', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Shubham Rahate', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Manish', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Satyappa Matti', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Ankush', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Sanjay', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Yogesh', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+
+{ name: 'Chandranaik M', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+{ name: 'Amit Singh Thakur', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+{ name: 'Sahil Suhas Rane', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+{ name: 'Sachin', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+{ name: 'Ahmadreza Asgari', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+{ name: 'Alireza Mirzaeian', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+{ name: 'Dheeraj', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+
+// Dabang Delhi K.C.
+
+{ name: 'Neeraj Narwal', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Ajinkya Ashok Pawar', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Akshit', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Anil Gurjar', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Vijay', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Mohit', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+
+
+{ name: 'Saurabh Nandal', role: 'Defender', basePrice: 20.0, category: 'Star' },
+{ name: 'Surjeet Singh', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Amirhossein Bastami', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Gaurav Chhillar', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Raman Singh', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Anurag', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Sandeep', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Mohit', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+
+{ name: 'Amit', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+{ name: 'Ashish Kumar (Sangwan)', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+{ name: 'Naveen', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+{ name: 'Arkam Shaikh', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+
+// Gujarat Giants
+
+{ name: 'Rakesh', role: 'Raider', basePrice: 20.0, category: 'Star' },
+{ name: 'Parteek Dahiya', role: 'Raider', basePrice: 20.0, category: 'Star' },
+{ name: 'Ajith V Kumar', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Himanshu Singh', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Himanshu', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Shridhar Ananda Kadam', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Ankit', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+
+{ name: 'K Harish', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Amit', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Sumit', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Rohit Kumar', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Milad Jabbari', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Lucky Sharma', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Shubham Kumar', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+
+{ name: 'Himanshu Yadav', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+{ name: 'Visvanth V', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+{ name: 'Nitin Panwar', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+
+// Haryana Steelers (17 names to make 100)
+
+{ name: 'Vinay', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Vikas Ramadas Jadhav', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Shivam Anil Patare', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Jaya Soorya NS', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Vishal S. Tate', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Ghanshyam Roka Magar', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+{ name: 'Shahan Sha Mohammed', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+
+{ name: 'Jaideep', role: 'Defender', basePrice: 20.0, category: 'Star' },
+{ name: 'Rahul Sethpal', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Manikandan N', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Ankit', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Sachin', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Ritik', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+{ name: 'Hardeep', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+
+{ name: 'Sahil', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+{ name: 'Ashish', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+
+    // Raiders
+    { name: 'Guman Singh', role: 'Raider', basePrice: 20.0, category: 'Star' },
+    { name: 'Amirmohammad Zafardanesh', role: 'Raider', basePrice: 15.0, category: 'Premium' },
+    { name: 'Pranay Rane', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Rohit Yadav', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Shivansh Thakur', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Kushang', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Suhail Khatri', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    
+    // Defenders
+    { name: 'Rinku', role: 'Defender', basePrice: 20.0, category: 'Star' },
+    { name: 'Mahender Singh', role: 'Defender', basePrice: 20.0, category: 'Star' },
+    { name: 'Surinder Singh', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Sombir Goswami', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Gokul', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Mukesh Kumar', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Saurabh Parthe', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    
+    // All-Rounders
+    { name: 'Visvanath V', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+    { name: 'Prince', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+
+
+
+   
+    // Raiders
+   
+    { name: 'Mohit Goyat', role: 'Raider', basePrice: 20.0, category: 'Star' },
+    { name: 'Pankaj Mohite', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Abhishek Kumar', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Aditya Shinde', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Ajit Pawar', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Apoorva Reddy', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    
+    // Defenders
+   
+    { name: 'Sanket Sawant', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Abinesh Nadarajan', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Gaurav Khatri', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Vaibhav Kamble', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Manish', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Ashish', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    
+    // All-Rounders
+    { name: 'Dadaso Pujari', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+    { name: 'Pawan Kadian', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+
+
+
+
+    // Raiders
+   
+    { name: 'Vinay Redhu', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Rajat', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Prafull Zaware', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Omkar R. More', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'G. Hanumatray', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Armaan', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    
+    // Defenders
+    
+    { name: 'Mohit', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Ankit', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Prince D', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Siddharth', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Sandeep Dhull', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Shankar Gadai', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    
+    // All-Rounders
+    { name: 'Shankar Gadai', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+    { name: 'Ajit Pawar', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+
+
+    // Raiders
+    
+    { name: 'V. Ajith Kumar', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Bhavani Rajput', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Rahul Choudhary', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Sunil Kumar', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Deepak Hooda', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    { name: 'Ashok', role: 'Raider', basePrice: 10.0, category: 'Premium' },
+    
+    // Defenders
+    { name: 'Ankush', role: 'Defender', basePrice: 20.0, category: 'Star' },
+    { name: 'Sunil Kumar', role: 'Defender', basePrice: 20.0, category: 'Star' },
+    { name: 'Reza Mirbagheri', role: 'Defender', basePrice: 15.0, category: 'Premium' },
+    { name: 'Shaul Kumar', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Lucky Sharma', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Ashish', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    { name: 'Deepak', role: 'Defender', basePrice: 10.0, category: 'Premium' },
+    
+    // All-Rounders
+    { name: 'Navneet', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+    { name: 'Sandeep Kumar Dhull', role: 'All-Rounder', basePrice: 10.0, category: 'Premium' },
+
+
+
+
+
+
+
+
+
+
+
+
+
+];
+
+            
+            // 'Regular' and 'Budget' Players (rest of the 150)
+        ;
+
+        function selectTeam() {
+            const selectedTeam = document.getElementById('player-team').value;
+            if (selectedTeam) {
+                gameState.playerTeam = selectedTeam;
+                document.getElementById('start-btn').disabled = false;
+                document.getElementById('my-squad').style.display = 'block';
+                document.getElementById('my-team-name').textContent = teams[selectedTeam].name;
+                updateMySquadDisplay();
+            }
+        }
+
+        function updateMySquadDisplay() {
+            if (!gameState.playerTeam) return;
+            
+            const myTeam = teams[gameState.playerTeam];
+            document.getElementById('my-budget').textContent = myTeam.budget.toFixed(1);
+            document.getElementById('my-player-count').textContent = myTeam.players.length;
+            
+            const playersList = document.getElementById('my-players-list');
+            if (myTeam.players.length === 0) {
+                playersList.innerHTML = '<p>No players yet</p>';
+            } else {
+                playersList.innerHTML = myTeam.players.map(player =>
+                    `<div><strong>${player.name}</strong> (${player.role}) - ₹${player.price.toFixed(1)} L</div>`
+                ).join('');
+            }
+        }
+
+       
+            while (players.length < 150) {
+                const isIndian = Math.random() > 0.3;
+                const firstName = isIndian ?
+                    indianFirstNames[Math.floor(Math.random() * indianFirstNames.length)] :
+                    foreignFirstNames[Math.floor(Math.random() * foreignFirstNames.length)];
+                const lastName = isIndian ?
+                    indianLastNames[Math.floor(Math.random() * indianLastNames.length)] :
+                    foreignLastNames[Math.floor(Math.random() * foreignLastNames.length)];
+                
+                players.push({
+                    name: `${firstName} ${lastName}`,
+                    role: roles[Math.floor(Math.random() * roles.length)],
+                    basePrice: 10.0,
+                    category: categories[Math.floor(Math.random() * categories.length)]
+                });
+            }
+        
+
+        // Initialize remaining players
+        generateRemainingPlayers();
+
+        function startAuction() {
+            if (!gameState.auctionStarted && gameState.playerTeam) {
+                gameState.auctionStarted = true;
+                gameState.currentPlayerIndex = 0;
+                showCurrentPlayer();
+                document.getElementById('current-player').style.display = 'block';
+                document.getElementById('squads-view').style.display = 'none';
+            }
+        }
+
+        function showCurrentPlayer() {
+            if (gameState.currentPlayerIndex >= players.length) {
+                showMessage('Auction Complete!');
+                viewSquads();
+                return;
+            }
+
+            const player = players[gameState.currentPlayerIndex];
+            gameState.currentBid = player.basePrice;
+            gameState.highestBidder = null;
+            gameState.biddingActive = true;
+
+            document.getElementById('player-info').innerHTML = `
+                <h3>${player.name}</h3>
+                <p>Role: ${player.role}</p>
+                <p>Category: ${player.category}</p>
+                <p>Base Price: ₹${player.basePrice} L</p>
+            `;
+
+            document.getElementById('current-bid').textContent = gameState.currentBid.toFixed(1);
+            document.getElementById('highest-bidder').textContent = 'None';
+            document.getElementById('current-player-number').textContent = gameState.currentPlayerIndex + 1;
+            document.getElementById('players-remaining').textContent = players.length - gameState.currentPlayerIndex;
+
+            document.getElementById('bid-btn').style.display = 'inline-block';
+            document.getElementById('skip-btn').style.display = 'inline-block';
+            document.getElementById('next-btn').style.display = 'none';
+
+            updateBudgetDisplay();
+            
+            // Add initial delay before starting auto-bidding
+            document.getElementById('bid-status').textContent = 'Auction starting for this player...';
+            setTimeout(() => {
+                if (gameState.biddingActive) {
+                    document.getElementById('bid-status').textContent = 'Teams are evaluating...';
+                    setTimeout(() => {
+                        startAutoBidding();
+                    }, 2000); // Extra 2 seconds for teams to "think"
+                }
+            }, 2000); // 3 seconds initial delay
+        }
+
+        function startAutoBidding() {
+            if (!gameState.biddingActive) return;
+
+            const player = players[gameState.currentPlayerIndex];
+            const eligibleTeams = Object.keys(teams).filter(teamCode =>
+                teamCode !== gameState.playerTeam &&
+                teams[teamCode].budget >= gameState.currentBid + getBidIncrement() &&
+                shouldTeamBid(teamCode, player)
+            );
+
+            // For star players, ensure at least one team always bids if possible
+            if (player.category === 'Star' && eligibleTeams.length === 0) {
+                const anyEligibleTeam = Object.keys(teams).find(teamCode =>
+                    teamCode !== gameState.playerTeam &&
+                    teams[teamCode].budget >= gameState.currentBid + getBidIncrement()
+                );
+                if (anyEligibleTeam) {
+                    eligibleTeams.push(anyEligibleTeam);
+                }
+            }
+
+            // Higher chance of bidding for valuable players
+            let biddingChance = 0.3;
+            if (player.category === 'Star') biddingChance = 0.05; // 95% chance teams bid
+            else if (player.category === 'Premium') biddingChance = 0.05; // 80% chance
+            else if (player.category === 'Regular') biddingChance = 0.2; // 60% chance
+
+            if (eligibleTeams.length > 0 && Math.random() > biddingChance) {
+                const biddingTeam = eligibleTeams[Math.floor(Math.random() * eligibleTeams.length)];
+                
+                // SLOWED DOWN: Much longer delays between bids
+                const bidDelay = 2000 + Math.random() * 2000; // 3-7 seconds between bids
+                gameState.autoBidTimeout = setTimeout(() => {
+                    if (gameState.biddingActive) {
+                        const increment = getBidIncrement();
+                        const newBid = gameState.currentBid + increment;
+                        
+                        // Check against the maximum bid cap
+                        if (newBid > MAX_BID_CAP) {
+                            endBidding();
+                            return;
+                        }
+
+                        gameState.currentBid = newBid;
+                        gameState.highestBidder = biddingTeam;
+                        
+                        document.getElementById('current-bid').textContent = gameState.currentBid.toFixed(1);
+                        document.getElementById('highest-bidder').textContent = teams[biddingTeam].name;
+                        document.getElementById('bid-status').textContent = `${teams[biddingTeam].name} bids ₹${gameState.currentBid.toFixed(1)} L`;
+                        
+                        // For star players, ensure minimum price of 150 L
+                        const maxPrice = getMaxPrice(player);
+                        const minStarPrice = player.category === 'Star' ? 150 : 0;
+                        
+                        if (gameState.currentBid < Math.max(maxPrice, minStarPrice)) {
+                            // Add thinking time before next bid
+                            document.getElementById('bid-status').textContent =
+                                `${teams[biddingTeam].name} bids ₹${gameState.currentBid.toFixed(1)} L - Other teams considering...`;
+                            setTimeout(() => {
+                                startAutoBidding();
+                            }, 2000); // 2 seconds thinking time
+                        } else {
+                            document.getElementById('bid-status').textContent =
+                                `${teams[biddingTeam].name} bids ₹${gameState.currentBid.toFixed(1)} L - Final call...`;
+                            setTimeout(() => {
+                                endBidding();
+                            }, 2000); // 3 seconds for final call
+                        }
+                    }
+                }, bidDelay);
+            } else {
+                // For star players, force aggressive bidding to reach minimum ₹150 L
+                if (player.category === 'Star' && (gameState.currentBid < 150 || !gameState.highestBidder)) {
+                    const anyEligibleTeam = Object.keys(teams).find(teamCode =>
+                        teamCode !== gameState.playerTeam &&
+                        teams[teamCode].budget >= Math.max(gameState.currentBid + getBidIncrement(), 150) &&
+                        Math.max(gameState.currentBid + getBidIncrement(), 150) <= MAX_BID_CAP
+                    );
+                    
+                    if (anyEligibleTeam) {
+                        gameState.autoBidTimeout = setTimeout(() => {
+                            if (gameState.biddingActive) {
+                                const increment = getBidIncrement();
+                                const newBid = Math.max(gameState.currentBid + increment, 150);
+                                gameState.currentBid = newBid;
+                                gameState.highestBidder = anyEligibleTeam;
+                                
+                                document.getElementById('current-bid').textContent = gameState.currentBid.toFixed(1);
+                                document.getElementById('highest-bidder').textContent = teams[anyEligibleTeam].name;
+                                document.getElementById('bid-status').textContent = `${teams[anyEligibleTeam].name} bids ₹${gameState.currentBid.toFixed(1)} L (Star player minimum!)`;
+                                
+                                // Continue bidding if still below max price
+                                if (gameState.currentBid < getMaxPrice(player)) {
+                                    setTimeout(() => {
+                                        startAutoBidding();
+                                    }, 2000);
+                                } else {
+                                    setTimeout(() => {
+                                        endBidding();
+                                    }, 3000);
+                                }
+                            }
+                        }, 2000); // 4 seconds delay for forced bid
+                        return;
+                    }
+                }
+                
+                // No more bids - longer wait time before ending
+                document.getElementById('bid-status').textContent = 'No more bids... Going once...';
+                setTimeout(() => {
+                    if (gameState.biddingActive) {
+                        document.getElementById('bid-status').textContent = 'Going twice...';
+                        setTimeout(() => {
+                            if (gameState.biddingActive) {
+                                document.getElementById('bid-status').textContent = 'Final call...';
+                                setTimeout(() => {
+                                    endBidding();
+                                }, 2000); // 2 seconds for final call
+                            }
+                        }, 2000); // 2 seconds for "going twice"
+                    }
+                }, 2000); // 2 seconds for "going once"
+            }
+        }
+
+        function shouldTeamBid(teamCode, player) {
+            const team = teams[teamCode];
+            const maxPrice = getMaxPrice(player);
+            const currentNeed = getTeamNeed(teamCode, player.role);
+            
+            // Star players - teams MUST bid aggressively, never let them go unsold
+            if (player.category === 'Star') {
+                return gameState.currentBid < maxPrice && team.budget >= gameState.currentBid + getBidIncrement();
+            }
+            
+            // Premium players - high interest, rarely go unsold
+            if (player.category === 'Premium') {
+                return gameState.currentBid < maxPrice &&
+                       (currentNeed > 0.3 || Math.random() > 0.2) &&
+                       team.budget >= gameState.currentBid + getBidIncrement();
+            }
+            
+            // Regular players - teams are more selective
+            return gameState.currentBid < maxPrice &&
+                   (currentNeed > 0.5 || Math.random() > 0.5) &&
+                   team.budget >= gameState.currentBid + getBidIncrement();
+        }
+
+        function getMaxPrice(player) {
+            switch(player.category) {
+                case 'Star': return Math.min(230.0, 150 + Math.random() * 110); // 1.5 - 2.6 Cr
+                case 'Premium': return 60 + Math.random() * 40; // 0.6 - 1.2 Cr
+                case 'Regular': return 20 + Math.random() * 60; // 0.2 - 0.8 Cr
+                default: return 20 + Math.random() * 30; // 0.2 - 0.5 Cr
+            }
+        }
+
+        function getTeamNeed(teamCode, role) {
+            const team = teams[teamCode];
+            const roleCount = team.players.filter(p => p.role === role).length;
+            const totalPlayers = team.players.length;
+            
+            // Teams need balance - more likely to bid if they lack players in this role
+            if (totalPlayers < 5) return 1; // Always need players early
+            if (role === 'Defender' && roleCount < 2) return 1;
+            if (role === 'All-Rounder' && roleCount < 2) return 0.8;
+            if (roleCount < 3) return 0.7;
+            return 0.3;
+        }
+
+        function playerBid() {
+            if (!gameState.biddingActive) return;
+            
+            const myTeam = teams[gameState.playerTeam];
+            const increment = getBidIncrement();
+            const newBid = gameState.currentBid + increment;
+            
+            // Check against the maximum bid cap
+            if (newBid > MAX_BID_CAP) {
+                showMessage(`Cannot bid more than ₹${MAX_BID_CAP.toFixed(1)} L on this player!`);
+                return;
+            }
+
+            if (myTeam.budget >= newBid) {
+                // Clear any existing auto-bid timeout
+                if (gameState.autoBidTimeout) {
+                    clearTimeout(gameState.autoBidTimeout);
+                }
+                
+                gameState.currentBid = newBid;
+                gameState.highestBidder = gameState.playerTeam;
+                
+                document.getElementById('current-bid').textContent = gameState.currentBid.toFixed(1);
+                document.getElementById('highest-bidder').textContent = myTeam.name;
+                document.getElementById('bid-status').textContent = `You bid ₹${gameState.currentBid.toFixed(1)} L - Other teams considering...`;
+                
+                // SLOWED DOWN: Longer wait time before counter-bids
+                setTimeout(() => {
+                    if (gameState.biddingActive) {
+                        startAutoBidding();
+                    }
+                }, 3000); // 3 seconds before other teams respond
+            } else {
+                showMessage('Not enough budget!');
+            }
+        }
+
+        function skipBidding() {
+            gameState.biddingActive = false;
+            if (gameState.autoBidTimeout) {
+                clearTimeout(gameState.autoBidTimeout);
+            }
+            document.getElementById('bid-status').textContent = 'You skipped bidding on this player';
+            
+            // SLOWED DOWN: Longer delay before ending when player skips
+            setTimeout(() => {
+                endBidding();
+            }, 2000);
+        }
+
+        function endBidding() {
+            gameState.biddingActive = false;
+            if (gameState.autoBidTimeout) {
+                clearTimeout(gameState.autoBidTimeout);
+            }
+            
+            document.getElementById('bid-btn').style.display = 'none';
+            document.getElementById('skip-btn').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'inline-block';
+            
+            const player = players[gameState.currentPlayerIndex];
+            
+            if (gameState.highestBidder) {
+                document.getElementById('bid-status').textContent =
+                    `SOLD! ${teams[gameState.highestBidder].name} wins ${player.name} for ₹${gameState.currentBid.toFixed(1)} L`;
+            } else {
+                // This should rarely happen, especially for star players
+                if (player.category === 'Star') {
+                    showMessage('Star player cannot go unsold! Restarting bidding...');
+                    // Force restart bidding for star players
+                    setTimeout(() => {
+                        gameState.biddingActive = true;
+                        gameState.currentBid = player.basePrice;
+                        startAutoBidding();
+                    }, 3000); // 3 seconds before restart
+                    return;
+                } else {
+                    document.getElementById('bid-status').textContent = 'UNSOLD - No bids received';
+                }
+            }
+        }
+
+        function getBidIncrement() {
+            if (gameState.currentBid < 50) return 5.0;
+            if (gameState.currentBid < 100) return 10.0;
+            return 20.0;
+        }
+
+        function nextPlayer() {
+            if (gameState.highestBidder) {
+                const player = players[gameState.currentPlayerIndex];
+                const team = teams[gameState.highestBidder];
+                
+                team.budget -= gameState.currentBid;
+                team.players.push({
+                    ...player,
+                    price: gameState.currentBid
+                });
+                
+                if (gameState.highestBidder === gameState.playerTeam) {
+                    showMessage(`Congratulations! You got ${player.name} for ₹${gameState.currentBid} L!`);
+                    updateMySquadDisplay();
+                }
+            }
+            
+            gameState.currentPlayerIndex++;
+            
+            // SLOWED DOWN: Brief pause before showing next player
+            setTimeout(() => {
+                showCurrentPlayer();
+            }, 1500); // 1.5 seconds between players
+        }
+
+        function updateBudgetDisplay() {
+            const container = document.getElementById('budget-display');
+            container.innerHTML = '';
+            
+            Object.keys(teams).forEach(teamCode => {
+                const team = teams[teamCode];
+                const div = document.createElement('div');
+                div.innerHTML = `<strong>${teamCode}:</strong> ₹${team.budget.toFixed(1)} L (${team.players.length} players)`;
+                container.appendChild(div);
+            });
+        }
+
+        function viewSquads() {
+            document.getElementById('current-player').style.display = 'none';
+            document.getElementById('squads-view').style.display = 'block';
+            
+            const container = document.getElementById('all-squads');
+            container.innerHTML = '';
+            
+            Object.keys(teams).forEach(teamCode => {
+                const team = teams[teamCode];
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <h3>${team.name} (${teamCode})</h3>
+                    <p><strong>Remaining Budget:</strong> ₹${team.budget.toFixed(1)} L</p>
+                    <p><strong>Players (${team.players.length}):</strong></p>
+                    <ul>
+                        ${team.players.map(player =>
+                            `<li>${player.name} (${player.role}) - ₹${player.price.toFixed(1)} L</li>`
+                        ).join('')}
+                    </ul>
+                    <hr>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function resetAuction() {
+            gameState = {
+                currentPlayerIndex: 0,
+                currentBid: 10.0,
+                highestBidder: null,
+                auctionStarted: false,
+                playerTeam: null,
+                biddingActive: false,
+                autoBidTimeout: null
+            };
+            
+            Object.keys(teams).forEach(teamCode => {
+                teams[teamCode].budget = 450.0;
+                teams[teamCode].players = [];
+            });
+            
+            document.getElementById('current-player').style.display = 'none';
+            document.getElementById('squads-view').style.display = 'none';
+            document.getElementById('my-squad').style.display = 'none';
+            document.getElementById('players-remaining').textContent = '150';
+            document.getElementById('current-player-number').textContent = '0';
+            document.getElementById('player-team').value = '';
+            document.getElementById('start-btn').disabled = true;
+            
+            updateBudgetDisplay();
+        }
+
+        // Initialize display
+        updateBudgetDisplay();
+    </script>
+</body>
+</html> 
+
+ <!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Auction Game</title>
+    <style>
+        /* IPL Auction Game - Dark Blue & Gold Theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #051937 0%, #0d2a58 50%, #173d78 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        #app {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #e74c3c, #f1c40f, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #3498db;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        /* Cards and Containers */
+        #team-selection,
+        #auction-controls,
+        #my-squad,
+        #current-player,
+        #team-budgets,
+        #squads-view,
+        #auction-status {
+            background: rgba(231, 76, 60, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        #team-selection:hover,
+        #auction-controls:hover,
+        #my-squad:hover,
+        #current-player:hover,
+        #team-budgets:hover,
+        #squads-view:hover,
+        #auction-status:hover {
+            border-color: rgba(255, 215, 0, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Form Elements */
+        select {
+            background: rgba(13, 42, 88, 0.8);
+            color: #ffffff;
+            border: 2px solid #ffd700;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            width: 100%;
+            max-width: 300px;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+        }
+
+        select option {
+            background: #173d78;
+            color: #ffffff;
+        }
+
+        /* Buttons */
+        button {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            margin: 5px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        button:hover:not(:disabled) {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.6);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(231, 76, 60, 0.4);
+        }
+
+        button:disabled {
+            background: rgba(149, 165, 166, 0.5);
+            color: rgba(255, 255, 255, 0.5);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Special Button Styles */
+        #bid-btn {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        #bid-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.6);
+        }
+
+        #skip-btn {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        #skip-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #f1c40f, #f39c12);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
+        }
+
+        /* Player Info and Bidding Section */
+        #player-info {
+            background: rgba(13, 42, 88, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+
+        #bidding-section {
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        #current-bid {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3498db;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        #highest-bidder {
+            font-weight: bold;
+            color: #2ecc71;
+        }
+
+        #bid-status {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f1c40f;
+            background: rgba(243, 156, 18, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #f1c40f;
+        }
+
+        /* My Squad Section */
+        #my-team-info {
+            background: rgba(255, 215, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        #my-players-list div {
+            background: rgba(13, 42, 88, 0.4);
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        #my-players-list div:hover {
+            background: rgba(13, 42, 88, 0.6);
+            transform: translateX(5px);
+        }
+
+        /* Budget Display */
+        #budget-display div {
+            background: rgba(13, 42, 88, 0.4);
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        #budget-display div:hover {
+            background: rgba(13, 42, 88, 0.6);
+            transform: translateX(3px);
+        }
+
+        /* Squads View */
+        #all-squads div {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        #all-squads div:hover {
+            border-color: rgba(255, 215, 0, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        #all-squads ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        #all-squads li {
+            background: rgba(13, 42, 88, 0.3);
+            margin: 5px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        #all-squads li:hover {
+            background: rgba(13, 42, 88, 0.5);
+            transform: translateX(5px);
+        }
+
+        #all-squads hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            margin: 20px 0;
+        }
+
+        /* Auction Status */
+        #auction-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(13, 42, 88, 0.3);
+            border: 2px solid #ffd700;
+        }
+
+        #auction-status p {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        #auction-status span {
+            color: #f1c40f;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #app {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            button {
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            #auction-status {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            #budget-display div {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #team-selection,
+        #auction-controls,
+        #my-squad,
+        #current-player,
+        #team-budgets,
+        #squads-view,
+        #auction-status {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(13, 42, 88, 0.2);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+        }
+        
+        #message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+<body>
+    <div id="app">
+        <h1>IPL Auction Game</h1>
+        <div id="message-box"></div>
+        
+        <div id="team-selection">
+            <h3>Choose Your Team:</h3>
+            <select id="player-team" onchange="selectTeam()">
+                <option value="">Select Team</option>
+                <option value="CSK">Chennai Super Kings</option>
+                <option value="DC">Delhi Capitals</option>
+                <option value="GT">Gujarat Titans</option>
+                <option value="KKR">Kolkata Knight Riders</option>
+                <option value="LSG">Lucknow Super Giants</option>
+                <option value="MI">Mumbai Indians</option>
+                <option value="PBKS">Punjab Kings</option>
+                <option value="RR">Rajasthan Royals</option>
+                <option value="RCB">Royal Challengers Bangalore</option>
+                <option value="SRH">Sunrisers Hyderabad</option>
+            </select>
+        </div>
+        
+        <div id="auction-controls">
+            <button onclick="startAuction()" id="start-btn" disabled>Start Auction</button>
+            <button onclick="viewSquads()">View All Squads</button>
+            <button onclick="resetAuction()">Reset Auction</button>
+        </div>
+
+        <div id="my-squad" style="display: none;">
+            <h2>My Squad</h2>
+            <div id="my-team-info">
+                <h3 id="my-team-name"></h3>
+                <p><strong>Budget Remaining:</strong> ₹<span id="my-budget">100.0</span> Cr</p>
+                <p><strong>Players:</strong> <span id="my-player-count">0</span></p>
+                <div id="my-players-list"></div>
+            </div>
+        </div>
+
+        <div id="current-player" style="display: none;">
+            <h2>Current Player</h2>
+            <div id="player-info"></div>
+            <div id="bidding-section">
+                <h3>Current Bid: ₹<span id="current-bid">1.0</span> Cr</h3>
+                <p>Highest Bidder: <span id="highest-bidder">None</span></p>
+                <div id="auto-bid-info">
+                    <p id="bid-status">Auto-bidding in progress...</p>
+                </div>
+                <div id="player-controls">
+                    <button onclick="playerBid()" id="bid-btn">Place Bid</button>
+                    <button onclick="skipBidding()" id="skip-btn">Skip This Player</button>
+                </div>
+                <button onclick="nextPlayer()" id="next-btn" style="display: none;">Continue to Next Player</button>
+            </div>
+        </div>
+
+        <div id="team-budgets">
+            <h3>Team Budgets</h3>
+            <div id="budget-display"></div>
+        </div>
+
+        <div id="squads-view" style="display: none;">
+            <h2>All Team Squads</h2>
+            <div id="all-squads"></div>
+        </div>
+
+        <div id="auction-status">
+            <p>Players Remaining: <span id="players-remaining">150</span></p>
+            <p>Current Player: <span id="current-player-number">0</span> / 150</p>
+        </div>
+    </div>
+
+    <script>
+        // Game state
+        let gameState = {
+            currentPlayerIndex: 0,
+            currentBid: 1.0,
+            highestBidder: null,
+            auctionStarted: false,
+            playerTeam: null,
+            biddingActive: false,
+            autoBidTimeout: null
+        };
+
+        const messageBox = document.getElementById('message-box');
+        const showMessage = (msg, duration = 3000) => {
+            messageBox.textContent = msg;
+            messageBox.style.display = 'block';
+            messageBox.style.opacity = 1;
+            setTimeout(() => {
+                messageBox.style.opacity = 0;
+                setTimeout(() => {
+                    messageBox.style.display = 'none';
+                }, 300);
+            }, duration);
+        };
+
+        // Teams with a realistic budget for an IPL auction (100 Cr = 1000 Lakhs)
+        let teams = {
+            'CSK': { name: 'Chennai Super Kings', budget: 100.0, players: [] },
+            'DC': { name: 'Delhi Capitals', budget: 100.0, players: [] },
+            'GT': { name: 'Gujarat Titans', budget: 100.0, players: [] },
+            'KKR': { name: 'Kolkata Knight Riders', budget: 100.0, players: [] },
+            'LSG': { name: 'Lucknow Super Giants', budget: 100.0, players: [] },
+            'MI': { name: 'Mumbai Indians', budget: 100.0, players: [] },
+            'PBKS': { name: 'Punjab Kings', budget: 100.0, players: [] },
+            'RR': { name: 'Rajasthan Royals', budget: 100.0, players: [] },
+            'RCB': { name: 'Royal Challengers Bangalore', budget: 100.0, players: [] },
+            'SRH': { name: 'Sunrisers Hyderabad', budget: 100.0, players: [] },
+        };
+        
+        // A maximum bid cap to prevent players from going over a certain price
+        const MAX_BID_CAP = 25.0;
+
+        // Authentic list of top players from recent IPL seasons
+        let players = [
+            // Top Tier 'Star' Players
+            { name: 'Virat Kohli', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+            { name: 'Rohit Sharma', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+            { name: 'Jasprit Bumrah', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+            { name: 'Hardik Pandya', role: 'All-Rounder', basePrice: 2.0, category: 'Star' },
+            { name: 'Ravindra Jadeja', role: 'All-Rounder', basePrice: 2.0, category: 'Star' },
+            { name: 'K.L. Rahul', role: 'Wicketkeeper', basePrice: 2.0, category: 'Star' },
+            { name: 'Rashid Khan', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+            { name: 'Suryakumar Yadav', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+            { name: 'Rishabh Pant', role: 'Wicketkeeper', basePrice: 2.0, category: 'Star' },
+            { name: 'Shubman Gill', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+            { name: 'Mohammed Shami', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+            { name: 'David Warner', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+            { name: 'Trent Boult', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+            { name: 'Jos Buttler', role: 'Wicketkeeper', basePrice: 2.0, category: 'Star' },
+            { name: 'Faf du Plessis', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+            
+            // 'Premium' Players
+            { name: 'Yuzvendra Chahal', role: 'Bowler', basePrice: 1.0, category: 'Premium' },
+            { name: 'Dinesh Karthik', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+            { name: 'Axar Patel', role: 'All-Rounder', basePrice: 1.0, category: 'Premium' },
+            { name: 'Prithvi Shaw', role: 'Batsman', basePrice: 1.0, category: 'Premium' },
+            { name: 'Sanju Samson', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+            { name: 'Deepak Chahar', role: 'Bowler', basePrice: 1.0, category: 'Premium' },
+            { name: 'Moeen Ali', role: 'All-Rounder', basePrice: 1.0, category: 'Premium' },
+            { name: 'Quinton de Kock', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+            { name: 'Harshal Patel', role: 'Bowler', basePrice: 1.0, category: 'Premium' },
+            { name: 'Nicholas Pooran', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+            
+            // 'Regular' and 'Budget' Players (rest of the 150)
+        ];
+
+        // Generate the remaining players to reach 150
+        // function generateRemainingPlayers() {
+        //     while (players.length < 150) {
+        //         const isIndian = Math.random() > 0.3;
+        //         const firstName = isIndian ?
+        //             indianFirstNames[Math.floor(Math.random() * indianFirstNames.length)] :
+        //             foreignFirstNames[Math.floor(Math.random() * foreignFirstNames.length)];
+        //         const lastName = isIndian ?
+        //             indianLastNames[Math.floor(Math.random() * indianLastNames.length)] :
+        //             foreignLastNames[Math.floor(Math.random() * foreignLastNames.length)];
+                
+                players.push({
+                    name: `${firstName} ${lastName}`,
+                    role: roles[Math.floor(Math.random() * roles.length)],
+                    basePrice: 0.5 + Math.random() * 0.5,
+                    category: categories[Math.floor(Math.random() * categories.length)]
+                });
+        //     }
+        // }
+        
+        generateRemainingPlayers();
+
+        // Shuffle the players list
+        players.sort(() => Math.random() - 0.5);
+
+        function selectTeam() {
+            const selectedTeam = document.getElementById('player-team').value;
+            if (selectedTeam) {
+                gameState.playerTeam = selectedTeam;
+                document.getElementById('start-btn').disabled = false;
+                document.getElementById('my-squad').style.display = 'block';
+                document.getElementById('my-team-name').textContent = teams[selectedTeam].name;
+                updateMySquadDisplay();
+            }
+        }
+
+        function updateMySquadDisplay() {
+            if (!gameState.playerTeam) return;
+            
+            const myTeam = teams[gameState.playerTeam];
+            document.getElementById('my-budget').textContent = myTeam.budget.toFixed(1);
+            document.getElementById('my-player-count').textContent = myTeam.players.length;
+            
+            const playersList = document.getElementById('my-players-list');
+            if (myTeam.players.length === 0) {
+                playersList.innerHTML = '<p>No players yet</p>';
+            } else {
+                playersList.innerHTML = myTeam.players.map(player =>
+                    `<div><strong>${player.name}</strong> (${player.role}) - ₹${player.price.toFixed(1)} Cr</div>`
+                ).join('');
+            }
+        }
+
+        function startAuction() {
+            if (!gameState.auctionStarted && gameState.playerTeam) {
+                gameState.auctionStarted = true;
+                gameState.currentPlayerIndex = 0;
+                document.getElementById('start-btn').disabled = true;
+                document.getElementById('player-team').disabled = true;
+                showCurrentPlayer();
+                document.getElementById('current-player').style.display = 'block';
+                document.getElementById('squads-view').style.display = 'none';
+            }
+        }
+
+        function showCurrentPlayer() {
+            if (gameState.currentPlayerIndex >= players.length) {
+                showMessage('Auction Complete! View final squads.');
+                viewSquads();
+                return;
+            }
+
+            const player = players[gameState.currentPlayerIndex];
+            gameState.currentBid = player.basePrice;
+            gameState.highestBidder = null;
+            gameState.biddingActive = true;
+
+            document.getElementById('player-info').innerHTML = `
+                <h3>${player.name}</h3>
+                <p>Role: ${player.role}</p>
+                <p>Category: ${player.category}</p>
+                <p>Base Price: ₹${player.basePrice} Cr</p>
+            `;
+
+            document.getElementById('current-bid').textContent = gameState.currentBid.toFixed(1);
+            document.getElementById('highest-bidder').textContent = 'None';
+            document.getElementById('current-player-number').textContent = gameState.currentPlayerIndex + 1;
+            document.getElementById('players-remaining').textContent = players.length - gameState.currentPlayerIndex - 1;
+
+            document.getElementById('bid-btn').style.display = 'inline-block';
+            document.getElementById('skip-btn').style.display = 'inline-block';
+            document.getElementById('next-btn').style.display = 'none';
+
+            updateBudgetDisplay();
+            
+            document.getElementById('bid-status').textContent = 'Auction starting for this player...';
+            setTimeout(() => {
+                if (gameState.biddingActive) {
+                    document.getElementById('bid-status').textContent = 'Teams are evaluating...';
+                    setTimeout(() => {
+                        startAutoBidding();
+                    }, 2000);
+                }
+            }, 3000);
+        }
+
+        function startAutoBidding() {
+            if (!gameState.biddingActive) return;
+
+            const player = players[gameState.currentPlayerIndex];
+            const eligibleTeams = Object.keys(teams).filter(teamCode =>
+                teamCode !== gameState.playerTeam &&
+                teams[teamCode].budget >= gameState.currentBid + getBidIncrement() &&
+                shouldTeamBid(teamCode, player)
+            );
+
+            // Force at least one bid for Star players
+            if (player.category === 'Star' && eligibleTeams.length === 0) {
+                const anyEligibleTeam = Object.keys(teams).find(teamCode =>
+                    teamCode !== gameState.playerTeam &&
+                    teams[teamCode].budget >= gameState.currentBid + getBidIncrement() &&
+                    gameState.currentBid + getBidIncrement() <= MAX_BID_CAP
+                );
+                if (anyEligibleTeam) {
+                    eligibleTeams.push(anyEligibleTeam);
+                }
+            }
+
+            // Bidding logic for a player
+            if (eligibleTeams.length > 0 && Math.random() > 0.05) { // 95% chance of a bid
+                const biddingTeam = eligibleTeams[Math.floor(Math.random() * eligibleTeams.length)];
+                
+                const bidDelay = 2000 + Math.random() * 3000;
+                gameState.autoBidTimeout = setTimeout(() => {
+                    if (gameState.biddingActive) {
+                        const increment = getBidIncrement();
+                        const newBid = gameState.currentBid + increment;
+                        
+                        if (newBid > MAX_BID_CAP) {
+                            endBidding();
+                            return;
+                        }
+
+                        gameState.currentBid = newBid;
+                        gameState.highestBidder = biddingTeam;
+                        
+                        document.getElementById('current-bid').textContent = gameState.currentBid.toFixed(1);
+                        document.getElementById('highest-bidder').textContent = teams[biddingTeam].name;
+                        document.getElementById('bid-status').textContent = `${teams[biddingTeam].name} bids ₹${gameState.currentBid.toFixed(1)} Cr`;
+                        
+                        // Continue auto-bidding
+                        if (gameState.currentBid < getMaxPrice(player)) {
+                            setTimeout(() => {
+                                startAutoBidding();
+                            }, 1500);
+                        } else {
+                             setTimeout(() => {
+                                endBidding();
+                            }, 2000);
+                        }
+                    }
+                }, bidDelay);
+            } else {
+                // No more bids
+                document.getElementById('bid-status').textContent = 'No more bids... Going once...';
+                setTimeout(() => {
+                    if (gameState.biddingActive) {
+                        document.getElementById('bid-status').textContent = 'Going twice...';
+                        setTimeout(() => {
+                            if (gameState.biddingActive) {
+                                document.getElementById('bid-status').textContent = 'Final call...';
+                                setTimeout(() => {
+                                    endBidding();
+                                }, 1500);
+                            }
+                        }, 1500);
+                    }
+                }, 1500);
+            }
+        }
+
+        function shouldTeamBid(teamCode, player) {
+            const team = teams[teamCode];
+            const maxPrice = getMaxPrice(player);
+            const roleCount = team.players.filter(p => p.role === player.role).length;
+            const totalPlayers = team.players.length;
+
+            if (team.budget < gameState.currentBid + getBidIncrement()) return false;
+            if (gameState.currentBid > maxPrice) return false;
+            
+            // Teams bid based on their needs and player category
+            const isStar = player.category === 'Star';
+            const isPremium = player.category === 'Premium';
+
+            if (isStar) return true; // Always bid for stars if affordable and below max price
+            if (isPremium) {
+                // Bid more often if they need players in this role
+                return (totalPlayers < 15 || roleCount < 3) || Math.random() < 0.8;
+            }
+            // Regular/Budget players are only bought if there's a need
+            return totalPlayers < 20 && Math.random() < 0.5;
+        }
+
+        function getMaxPrice(player) {
+            switch(player.category) {
+                case 'Star': return Math.min(25.0, 10.0 + Math.random() * 15);
+                case 'Premium': return 4.0 + Math.random() * 6;
+                case 'Regular': return 1.0 + Math.random() * 3;
+                case 'Budget': return 0.5 + Math.random() * 1.5;
+                default: return 1.0;
+            }
+        }
+
+        function playerBid() {
+            if (!gameState.biddingActive) return;
+            
+            const myTeam = teams[gameState.playerTeam];
+            const increment = getBidIncrement();
+            const newBid = gameState.currentBid + increment;
+            
+            if (newBid > MAX_BID_CAP) {
+                showMessage(`Cannot bid more than ₹${MAX_BID_CAP.toFixed(1)} Cr!`);
+                return;
+            }
+
+            if (myTeam.budget >= newBid) {
+                if (gameState.autoBidTimeout) {
+                    clearTimeout(gameState.autoBidTimeout);
+                }
+                
+                gameState.currentBid = newBid;
+                gameState.highestBidder = gameState.playerTeam;
+                
+                document.getElementById('current-bid').textContent = gameState.currentBid.toFixed(1);
+                document.getElementById('highest-bidder').textContent = myTeam.name;
+                document.getElementById('bid-status').textContent = `You bid ₹${gameState.currentBid.toFixed(1)} Cr - Other teams considering...`;
+                
+                setTimeout(() => {
+                    if (gameState.biddingActive) {
+                        startAutoBidding();
+                    }
+                }, 2000);
+            } else {
+                showMessage('Not enough budget!');
+            }
+        }
+
+        function skipBidding() {
+            gameState.biddingActive = false;
+            if (gameState.autoBidTimeout) {
+                clearTimeout(gameState.autoBidTimeout);
+            }
+            document.getElementById('bid-status').textContent = 'You skipped bidding on this player.';
+            
+            setTimeout(() => {
+                endBidding();
+            }, 1500);
+        }
+
+        function endBidding() {
+            gameState.biddingActive = false;
+            if (gameState.autoBidTimeout) {
+                clearTimeout(gameState.autoBidTimeout);
+            }
+            
+            document.getElementById('bid-btn').style.display = 'none';
+            document.getElementById('skip-btn').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'inline-block';
+            
+            const player = players[gameState.currentPlayerIndex];
+            
+            if (gameState.highestBidder) {
+                document.getElementById('bid-status').textContent =
+                    `SOLD! ${teams[gameState.highestBidder].name} wins ${player.name} for ₹${gameState.currentBid.toFixed(1)} Cr`;
+            } else {
+                document.getElementById('bid-status').textContent = 'UNSOLD - No bids received';
+            }
+        }
+
+        function getBidIncrement() {
+            if (gameState.currentBid < 5.0) return 0.5;
+            if (gameState.currentBid < 10.0) return 1.0;
+            return 2.0;
+        }
+
+        function nextPlayer() {
+            if (gameState.highestBidder) {
+                const player = players[gameState.currentPlayerIndex];
+                const team = teams[gameState.highestBidder];
+                
+                team.budget -= gameState.currentBid;
+                team.players.push({
+                    ...player,
+                    price: gameState.currentBid
+                });
+                
+                if (gameState.highestBidder === gameState.playerTeam) {
+                    showMessage(`Congratulations! You got ${player.name} for ₹${gameState.currentBid.toFixed(1)} Cr!`);
+                    updateMySquadDisplay();
+                }
+            }
+            
+            gameState.currentPlayerIndex++;
+            
+            setTimeout(() => {
+                showCurrentPlayer();
+            }, 1000);
+        }
+
+        function updateBudgetDisplay() {
+            const container = document.getElementById('budget-display');
+            container.innerHTML = '';
+            
+            Object.keys(teams).forEach(teamCode => {
+                const team = teams[teamCode];
+                const div = document.createElement('div');
+                div.innerHTML = `<strong>${teamCode}:</strong> ₹${team.budget.toFixed(1)} Cr (${team.players.length} players)`;
+                container.appendChild(div);
+            });
+        }
+
+        function viewSquads() {
+            document.getElementById('current-player').style.display = 'none';
+            document.getElementById('squads-view').style.display = 'block';
+            
+            const container = document.getElementById('all-squads');
+            container.innerHTML = '';
+            
+            Object.keys(teams).forEach(teamCode => {
+                const team = teams[teamCode];
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <h3>${team.name} (${teamCode})</h3>
+                    <p><strong>Remaining Budget:</strong> ₹${team.budget.toFixed(1)} Cr</p>
+                    <p><strong>Players (${team.players.length}):</strong></p>
+                    <ul>
+                        ${team.players.map(player =>
+                            `<li>${player.name} (${player.role}) - ₹${player.price.toFixed(1)} Cr</li>`
+                        ).join('')}
+                    </ul>
+                    <hr>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function resetAuction() {
+            gameState = {
+                currentPlayerIndex: 0,
+                currentBid: 1.0,
+                highestBidder: null,
+                auctionStarted: false,
+                playerTeam: null,
+                biddingActive: false,
+                autoBidTimeout: null
+            };
+            
+            Object.keys(teams).forEach(teamCode => {
+                teams[teamCode].budget = 100.0;
+                teams[teamCode].players = [];
+            });
+            
+            // Reset players array to the original list
+            players = [
+                { name: 'Virat Kohli', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+                { name: 'Rohit Sharma', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+                { name: 'Jasprit Bumrah', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+                { name: 'Hardik Pandya', role: 'All-Rounder', basePrice: 2.0, category: 'Star' },
+                { name: 'Ravindra Jadeja', role: 'All-Rounder', basePrice: 2.0, category: 'Star' },
+                { name: 'K.L. Rahul', role: 'Wicketkeeper', basePrice: 2.0, category: 'Star' },
+                { name: 'Rashid Khan', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+                { name: 'Suryakumar Yadav', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+                { name: 'Rishabh Pant', role: 'Wicketkeeper', basePrice: 2.0, category: 'Star' },
+                { name: 'Shubman Gill', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+                { name: 'Mohammed Shami', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+                { name: 'David Warner', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+                { name: 'Trent Boult', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+                { name: 'Jos Buttler', role: 'Wicketkeeper', basePrice: 2.0, category: 'Star' },
+                { name: 'Faf du Plessis', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+                { name: 'Yuzvendra Chahal', role: 'Bowler', basePrice: 1.0, category: 'Premium' },
+                { name: 'Dinesh Karthik', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+                { name: 'Axar Patel', role: 'All-Rounder', basePrice: 1.0, category: 'Premium' },
+                { name: 'Prithvi Shaw', role: 'Batsman', basePrice: 1.0, category: 'Premium' },
+                { name: 'Sanju Samson', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+                { name: 'Deepak Chahar', role: 'Bowler', basePrice: 1.0, category: 'Premium' },
+                { name: 'Moeen Ali', role: 'All-Rounder', basePrice: 1.0, category: 'Premium' },
+                { name: 'Quinton de Kock', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+                { name: 'Harshal Patel', role: 'Bowler', basePrice: 1.0, category: 'Premium' },
+                { name: 'Nicholas Pooran', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+            ];
+            generateRemainingPlayers();
+            players.sort(() => Math.random() - 0.5);
+
+            document.getElementById('current-player').style.display = 'none';
+            document.getElementById('squads-view').style.display = 'none';
+            document.getElementById('my-squad').style.display = 'none';
+            document.getElementById('players-remaining').textContent = '150';
+            document.getElementById('current-player-number').textContent = '0';
+            document.getElementById('player-team').value = '';
+            document.getElementById('start-btn').disabled = true;
+            document.getElementById('player-team').disabled = false;
+            
+            updateBudgetDisplay();
+        }
+
+        // Initial display update
+        updateBudgetDisplay();
+    </script>
+</body>
+</html> 
+
+ -->
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Auction Game</title>
+    <style>
+        /* IPL Auction Game - Dark Blue & Gold Theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #051937 0%, #0d2a58 50%, #173d78 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        #app {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #e74c3c, #f1c40f, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #3498db;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        /* Cards and Containers */
+        #team-selection,
+        #auction-controls,
+        #my-squad,
+        #current-player,
+        #team-budgets,
+        #squads-view,
+        #auction-status {
+            background: rgba(231, 76, 60, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        #team-selection:hover,
+        #auction-controls:hover,
+        #my-squad:hover,
+        #current-player:hover,
+        #team-budgets:hover,
+        #squads-view:hover,
+        #auction-status:hover {
+            border-color: rgba(255, 215, 0, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Form Elements */
+        select {
+            background: rgba(13, 42, 88, 0.8);
+            color: #ffffff;
+            border: 2px solid #ffd700;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            width: 100%;
+            max-width: 300px;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+        }
+
+        select option {
+            background: #173d78;
+            color: #ffffff;
+        }
+
+        /* Buttons */
+        button {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            margin: 5px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        button:hover:not(:disabled) {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.6);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(231, 76, 60, 0.4);
+        }
+
+        button:disabled {
+            background: rgba(149, 165, 166, 0.5);
+            color: rgba(255, 255, 255, 0.5);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Special Button Styles */
+        #bid-btn {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        #bid-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.6);
+        }
+
+        #skip-btn {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        #skip-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #f1c40f, #f39c12);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
+        }
+
+        /* Player Info and Bidding Section */
+        #player-info {
+            background: rgba(13, 42, 88, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+
+        #bidding-section {
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        #current-bid {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3498db;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        #highest-bidder {
+            font-weight: bold;
+            color: #2ecc71;
+        }
+
+        #bid-status {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f1c40f;
+            background: rgba(243, 156, 18, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #f1c40f;
+        }
+
+        /* My Squad Section */
+        #my-team-info {
+            background: rgba(255, 215, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        #my-players-list div {
+            background: rgba(13, 42, 88, 0.4);
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        #my-players-list div:hover {
+            background: rgba(13, 42, 88, 0.6);
+            transform: translateX(5px);
+        }
+
+        /* Budget Display */
+        #budget-display div {
+            background: rgba(13, 42, 88, 0.4);
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        #budget-display div:hover {
+            background: rgba(13, 42, 88, 0.6);
+            transform: translateX(3px);
+        }
+
+        /* Squads View */
+        #all-squads div {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        #all-squads div:hover {
+            border-color: rgba(255, 215, 0, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        #all-squads ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        #all-squads li {
+            background: rgba(13, 42, 88, 0.3);
+            margin: 5px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        #all-squads li:hover {
+            background: rgba(13, 42, 88, 0.5);
+            transform: translateX(5px);
+        }
+
+        #all-squads hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            margin: 20px 0;
+        }
+
+        /* Auction Status */
+        #auction-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(13, 42, 88, 0.3);
+            border: 2px solid #ffd700;
+        }
+
+        #auction-status p {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        #auction-status span {
+            color: #f1c40f;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #app {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            button {
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            #auction-status {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            #budget-display div {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #team-selection,
+        #auction-controls,
+        #my-squad,
+        #current-player,
+        #team-budgets,
+        #squads-view,
+        #auction-status {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(13, 42, 88, 0.2);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+        }
+        
+        #message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+<body>
+    <div id="app">
+        <h1>IPL Auction Game</h1>
+        <div id="message-box"></div>
+        
+        <div id="team-selection">
+            <h3>Choose Your Team:</h3>
+            <select id="player-team" onchange="selectTeam()">
+                <option value="">Select Team</option>
+                <option value="CSK">Chennai Super Kings</option>
+                <option value="DC">Delhi Capitals</option>
+                <option value="GT">Gujarat Titans</option>
+                <option value="KKR">Kolkata Knight Riders</option>
+                <option value="LSG">Lucknow Super Giants</option>
+                <option value="MI">Mumbai Indians</option>
+                <option value="PBKS">Punjab Kings</option>
+                <option value="RR">Rajasthan Royals</option>
+                <option value="RCB">Royal Challengers Bangalore</option>
+                <option value="SRH">Sunrisers Hyderabad</option>
+            </select>
+        </div>
+        
+        <div id="auction-controls">
+            <button onclick="startAuction()" id="start-btn" disabled>Start Auction</button>
+            <button onclick="viewSquads()">View All Squads</button>
+            <button onclick="resetAuction()">Reset Auction</button>
+        </div>
+
+        <div id="my-squad" style="display: none;">
+            <h2>My Squad</h2>
+            <div id="my-team-info">
+                <h3 id="my-team-name"></h3>
+                <p><strong>Budget Remaining:</strong> ₹<span id="my-budget">125.0</span> Cr</p>
+                <p><strong>Players:</strong> <span id="my-player-count">0</span></p>
+                <div id="my-players-list"></div>
+            </div>
+        </div>
+
+        <div id="current-player" style="display: none;">
+            <h2>Current Player</h2>
+            <div id="player-info"></div>
+            <div id="bidding-section">
+                <h3>Current Bid: ₹<span id="current-bid">1.0</span> Cr</h3>
+                <p>Highest Bidder: <span id="highest-bidder">None</span></p>
+                <div id="auto-bid-info">
+                    <p id="bid-status">Auto-bidding in progress...</p>
+                </div>
+                <div id="player-controls">
+                    <button onclick="playerBid()" id="bid-btn">Place Bid</button>
+                    <button onclick="skipBidding()" id="skip-btn">Skip This Player</button>
+                </div>
+                <button onclick="nextPlayer()" id="next-btn" style="display: none;">Continue to Next Player</button>
+            </div>
+        </div>
+
+        <div id="team-budgets">
+            <h3>Team Budgets</h3>
+            <div id="budget-display"></div>
+        </div>
+
+        <div id="squads-view" style="display: none;">
+            <h2>All Team Squads</h2>
+            <div id="all-squads"></div>
+        </div>
+
+        <div id="auction-status">
+            <p>Players Remaining: <span id="players-remaining">25</span></p>
+            <p>Current Player: <span id="current-player-number">0</span> / 25</p>
+        </div>
+    </div>
+
+    <script>
+        // Game state
+        let gameState = {
+            currentPlayerIndex: 0,
+            currentBid: 1.0,
+            highestBidder: null,
+            auctionStarted: false,
+            playerTeam: null,
+            biddingActive: false,
+            autoBidTimeout: null
+        };
+
+        const messageBox = document.getElementById('message-box');
+        const showMessage = (msg, duration = 3000) => {
+            messageBox.textContent = msg;
+            messageBox.style.display = 'block';
+            messageBox.style.opacity = 1;
+            setTimeout(() => {
+                messageBox.style.opacity = 0;
+                setTimeout(() => {
+                    messageBox.style.display = 'none';
+                }, 300);
+            }, duration);
+        };
+
+        // Teams with a realistic budget for an IPL auction (125 Cr)
+        let teams = {
+            'CSK': { name: 'Chennai Super Kings', budget: 125.0, players: [] },
+            'DC': { name: 'Delhi Capitals', budget: 125.0, players: [] },
+            'GT': { name: 'Gujarat Titans', budget: 125.0, players: [] },
+            'KKR': { name: 'Kolkata Knight Riders', budget: 125.0, players: [] },
+            'LSG': { name: 'Lucknow Super Giants', budget: 125.0, players: [] },
+            'MI': { name: 'Mumbai Indians', budget: 125.0, players: [] },
+            'PBKS': { name: 'Punjab Kings', budget: 125.0, players: [] },
+            'RR': { name: 'Rajasthan Royals', budget: 125.0, players: [] },
+            'RCB': { name: 'Royal Challengers Bangalore', budget: 125.0, players: [] },
+            'SRH': { name: 'Sunrisers Hyderabad', budget: 125.0, players: [] },
+        };
+        
+        // A maximum bid cap to prevent players from going over a certain price
+        const MAX_BID_CAP = 30.0;
+        
+        // Authentic list of top players from recent IPL seasons
+        let players = [
+            // Top Tier 'Star' Players
+            { name: 'Virat Kohli', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+            { name: 'Rohit Sharma', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+            { name: 'Jasprit Bumrah', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+            { name: 'Hardik Pandya', role: 'All-Rounder', basePrice: 2.0, category: 'Star' },
+            { name: 'Ravindra Jadeja', role: 'All-Rounder', basePrice: 2.0, category: 'Star' },
+            { name: 'K.L. Rahul', role: 'Wicketkeeper', basePrice: 2.0, category: 'Star' },
+            { name: 'Rashid Khan', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+            { name: 'Suryakumar Yadav', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+            { name: 'Rishabh Pant', role: 'Wicketkeeper', basePrice: 2.0, category: 'Star' },
+            { name: 'Shubman Gill', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+            { name: 'Mohammed Shami', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+            { name: 'David Warner', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+            { name: 'Trent Boult', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+            { name: 'Jos Buttler', role: 'Wicketkeeper', basePrice: 2.0, category: 'Star' },
+            { name: 'Faf du Plessis', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+            
+            // 'Premium' Players
+            { name: 'Yuzvendra Chahal', role: 'Bowler', basePrice: 1.0, category: 'Premium' },
+            { name: 'Dinesh Karthik', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+            { name: 'Axar Patel', role: 'All-Rounder', basePrice: 1.0, category: 'Premium' },
+            { name: 'Prithvi Shaw', role: 'Batsman', basePrice: 1.0, category: 'Premium' },
+            { name: 'Sanju Samson', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+            { name: 'Deepak Chahar', role: 'Bowler', basePrice: 1.0, category: 'Premium' },
+            { name: 'Moeen Ali', role: 'All-Rounder', basePrice: 1.0, category: 'Premium' },
+            { name: 'Quinton de Kock', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+            { name: 'Harshal Patel', role: 'Bowler', basePrice: 1.0, category: 'Premium' },
+            { name: 'Nicholas Pooran', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+        ];
+
+        // Shuffle the players list
+        players.sort(() => Math.random() - 0.5);
+
+        function selectTeam() {
+            const selectedTeam = document.getElementById('player-team').value;
+            if (selectedTeam) {
+                gameState.playerTeam = selectedTeam;
+                document.getElementById('start-btn').disabled = false;
+                document.getElementById('my-squad').style.display = 'block';
+                document.getElementById('my-team-name').textContent = teams[selectedTeam].name;
+                updateMySquadDisplay();
+            }
+        }
+
+        function updateMySquadDisplay() {
+            if (!gameState.playerTeam) return;
+            
+            const myTeam = teams[gameState.playerTeam];
+            document.getElementById('my-budget').textContent = myTeam.budget.toFixed(1);
+            document.getElementById('my-player-count').textContent = myTeam.players.length;
+            
+            const playersList = document.getElementById('my-players-list');
+            if (myTeam.players.length === 0) {
+                playersList.innerHTML = '<p>No players yet</p>';
+            } else {
+                playersList.innerHTML = myTeam.players.map(player =>
+                    `<div><strong>${player.name}</strong> (${player.role}) - ₹${player.price.toFixed(1)} Cr</div>`
+                ).join('');
+            }
+        }
+
+        function startAuction() {
+            if (!gameState.auctionStarted && gameState.playerTeam) {
+                gameState.auctionStarted = true;
+                gameState.currentPlayerIndex = 0;
+                document.getElementById('start-btn').disabled = true;
+                document.getElementById('player-team').disabled = true;
+                showCurrentPlayer();
+                document.getElementById('current-player').style.display = 'block';
+                document.getElementById('squads-view').style.display = 'none';
+            }
+        }
+
+        function showCurrentPlayer() {
+            if (gameState.currentPlayerIndex >= players.length) {
+                showMessage('Auction Complete! View final squads.');
+                viewSquads();
+                return;
+            }
+
+            const player = players[gameState.currentPlayerIndex];
+            gameState.currentBid = player.basePrice;
+            gameState.highestBidder = null;
+            gameState.biddingActive = true;
+
+            document.getElementById('player-info').innerHTML = `
+                <h3>${player.name}</h3>
+                <p>Role: ${player.role}</p>
+                <p>Category: ${player.category}</p>
+                <p>Base Price: ₹${player.basePrice} Cr</p>
+            `;
+
+            document.getElementById('current-bid').textContent = gameState.currentBid.toFixed(1);
+            document.getElementById('highest-bidder').textContent = 'None';
+            document.getElementById('current-player-number').textContent = gameState.currentPlayerIndex + 1;
+            document.getElementById('players-remaining').textContent = players.length - gameState.currentPlayerIndex - 1;
+
+            document.getElementById('bid-btn').style.display = 'inline-block';
+            document.getElementById('skip-btn').style.display = 'inline-block';
+            document.getElementById('next-btn').style.display = 'none';
+
+            updateBudgetDisplay();
+            
+            document.getElementById('bid-status').textContent = 'Auction starting for this player...';
+            setTimeout(() => {
+                if (gameState.biddingActive) {
+                    document.getElementById('bid-status').textContent = 'Teams are evaluating...';
+                    setTimeout(() => {
+                        startAutoBidding();
+                    }, 2000);
+                }
+            }, 3000);
+        }
+
+        function startAutoBidding() {
+            if (!gameState.biddingActive) return;
+
+            const player = players[gameState.currentPlayerIndex];
+            const eligibleTeams = Object.keys(teams).filter(teamCode =>
+                teamCode !== gameState.playerTeam &&
+                teams[teamCode].budget >= gameState.currentBid + getBidIncrement() &&
+                shouldTeamBid(teamCode, player)
+            );
+
+            // Force at least one bid for Star players
+            if (player.category === 'Star' && eligibleTeams.length === 0) {
+                const anyEligibleTeam = Object.keys(teams).find(teamCode =>
+                    teamCode !== gameState.playerTeam &&
+                    teams[teamCode].budget >= gameState.currentBid + getBidIncrement() &&
+                    gameState.currentBid + getBidIncrement() <= MAX_BID_CAP
+                );
+                if (anyEligibleTeam) {
+                    eligibleTeams.push(anyEligibleTeam);
+                }
+            }
+
+            // Bidding logic for a player
+            if (eligibleTeams.length > 0 && Math.random() > 0.05) { // 95% chance of a bid
+                const biddingTeam = eligibleTeams[Math.floor(Math.random() * eligibleTeams.length)];
+                
+                const bidDelay = 2000 + Math.random() * 3000;
+                gameState.autoBidTimeout = setTimeout(() => {
+                    if (gameState.biddingActive) {
+                        const increment = getBidIncrement();
+                        const newBid = gameState.currentBid + increment;
+                        
+                        if (newBid > MAX_BID_CAP) {
+                            endBidding();
+                            return;
+                        }
+
+                        gameState.currentBid = newBid;
+                        gameState.highestBidder = biddingTeam;
+                        
+                        document.getElementById('current-bid').textContent = gameState.currentBid.toFixed(1);
+                        document.getElementById('highest-bidder').textContent = teams[biddingTeam].name;
+                        document.getElementById('bid-status').textContent = `${teams[biddingTeam].name} bids ₹${gameState.currentBid.toFixed(1)} Cr`;
+                        
+                        // Continue auto-bidding
+                        if (gameState.currentBid < getMaxPrice(player)) {
+                            setTimeout(() => {
+                                startAutoBidding();
+                            }, 1500);
+                        } else {
+                             setTimeout(() => {
+                                endBidding();
+                            }, 2000);
+                        }
+                    }
+                }, bidDelay);
+            } else {
+                // No more bids
+                document.getElementById('bid-status').textContent = 'No more bids... Going once...';
+                setTimeout(() => {
+                    if (gameState.biddingActive) {
+                        document.getElementById('bid-status').textContent = 'Going twice...';
+                        setTimeout(() => {
+                            if (gameState.biddingActive) {
+                                document.getElementById('bid-status').textContent = 'Final call...';
+                                setTimeout(() => {
+                                    endBidding();
+                                }, 1500);
+                            }
+                        }, 1500);
+                    }
+                }, 1500);
+            }
+        }
+
+        function shouldTeamBid(teamCode, player) {
+            const team = teams[teamCode];
+            const maxPrice = getMaxPrice(player);
+            const roleCount = team.players.filter(p => p.role === player.role).length;
+            const totalPlayers = team.players.length;
+
+            if (team.budget < gameState.currentBid + getBidIncrement()) return false;
+            if (gameState.currentBid > maxPrice) return false;
+            
+            // Teams bid based on their needs and player category
+            const isStar = player.category === 'Star';
+            const isPremium = player.category === 'Premium';
+
+            if (isStar) return true; // Always bid for stars if affordable and below max price
+            if (isPremium) {
+                // Bid more often if they need players in this role
+                return (totalPlayers < 15 || roleCount < 3) || Math.random() < 0.8;
+            }
+            // Regular/Budget players are only bought if there's a need
+            return totalPlayers < 20 && Math.random() < 0.5;
+        }
+
+        function getMaxPrice(player) {
+            switch(player.category) {
+                case 'Star': return Math.min(30.0, 10.0 + Math.random() * 20);
+                case 'Premium': return 4.0 + Math.random() * 6;
+                case 'Regular': return 1.0 + Math.random() * 3;
+                case 'Budget': return 0.5 + Math.random() * 1.5;
+                default: return 1.0;
+            }
+        }
+
+        function playerBid() {
+            if (!gameState.biddingActive) return;
+            
+            const myTeam = teams[gameState.playerTeam];
+            const increment = getBidIncrement();
+            const newBid = gameState.currentBid + increment;
+            
+            if (newBid > MAX_BID_CAP) {
+                showMessage(`Cannot bid more than ₹${MAX_BID_CAP.toFixed(1)} Cr!`);
+                return;
+            }
+
+            if (myTeam.budget >= newBid) {
+                if (gameState.autoBidTimeout) {
+                    clearTimeout(gameState.autoBidTimeout);
+                }
+                
+                gameState.currentBid = newBid;
+                gameState.highestBidder = gameState.playerTeam;
+                
+                document.getElementById('current-bid').textContent = gameState.currentBid.toFixed(1);
+                document.getElementById('highest-bidder').textContent = myTeam.name;
+                document.getElementById('bid-status').textContent = `You bid ₹${gameState.currentBid.toFixed(1)} Cr - Other teams considering...`;
+                
+                setTimeout(() => {
+                    if (gameState.biddingActive) {
+                        startAutoBidding();
+                    }
+                }, 2000);
+            } else {
+                showMessage('Not enough budget!');
+            }
+        }
+
+        function skipBidding() {
+            gameState.biddingActive = false;
+            if (gameState.autoBidTimeout) {
+                clearTimeout(gameState.autoBidTimeout);
+            }
+            document.getElementById('bid-status').textContent = 'You skipped bidding on this player.';
+            
+            setTimeout(() => {
+                endBidding();
+            }, 1500);
+        }
+
+        function endBidding() {
+            gameState.biddingActive = false;
+            if (gameState.autoBidTimeout) {
+                clearTimeout(gameState.autoBidTimeout);
+            }
+            
+            document.getElementById('bid-btn').style.display = 'none';
+            document.getElementById('skip-btn').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'inline-block';
+            
+            const player = players[gameState.currentPlayerIndex];
+            
+            if (gameState.highestBidder) {
+                document.getElementById('bid-status').textContent =
+                    `SOLD! ${teams[gameState.highestBidder].name} wins ${player.name} for ₹${gameState.currentBid.toFixed(1)} Cr`;
+            } else {
+                document.getElementById('bid-status').textContent = 'UNSOLD - No bids received';
+            }
+        }
+
+        function getBidIncrement() {
+            if (gameState.currentBid < 5.0) return 0.5;
+            if (gameState.currentBid < 10.0) return 1.0;
+            return 2.0;
+        }
+
+        function nextPlayer() {
+            if (gameState.highestBidder) {
+                const player = players[gameState.currentPlayerIndex];
+                const team = teams[gameState.highestBidder];
+                
+                team.budget -= gameState.currentBid;
+                team.players.push({
+                    ...player,
+                    price: gameState.currentBid
+                });
+                
+                if (gameState.highestBidder === gameState.playerTeam) {
+                    showMessage(`Congratulations! You got ${player.name} for ₹${gameState.currentBid.toFixed(1)} Cr!`);
+                    updateMySquadDisplay();
+                }
+            }
+            
+            gameState.currentPlayerIndex++;
+            
+            setTimeout(() => {
+                showCurrentPlayer();
+            }, 1000);
+        }
+
+        function updateBudgetDisplay() {
+            const container = document.getElementById('budget-display');
+            container.innerHTML = '';
+            
+            Object.keys(teams).forEach(teamCode => {
+                const team = teams[teamCode];
+                const div = document.createElement('div');
+                div.innerHTML = `<strong>${teamCode}:</strong> ₹${team.budget.toFixed(1)} Cr (${team.players.length} players)`;
+                container.appendChild(div);
+            });
+        }
+
+        function viewSquads() {
+            document.getElementById('current-player').style.display = 'none';
+            document.getElementById('squads-view').style.display = 'block';
+            
+            const container = document.getElementById('all-squads');
+            container.innerHTML = '';
+            
+            Object.keys(teams).forEach(teamCode => {
+                const team = teams[teamCode];
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <h3>${team.name} (${teamCode})</h3>
+                    <p><strong>Remaining Budget:</strong> ₹${team.budget.toFixed(1)} Cr</p>
+                    <p><strong>Players (${team.players.length}):</strong></p>
+                    <ul>
+                        ${team.players.map(player =>
+                            `<li>${player.name} (${player.role}) - ₹${player.price.toFixed(1)} Cr</li>`
+                        ).join('')}
+                    </ul>
+                    <hr>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function resetAuction() {
+            gameState = {
+                currentPlayerIndex: 0,
+                currentBid: 1.0,
+                highestBidder: null,
+                auctionStarted: false,
+                playerTeam: null,
+                biddingActive: false,
+                autoBidTimeout: null
+            };
+            
+            Object.keys(teams).forEach(teamCode => {
+                teams[teamCode].budget = 125.0;
+                teams[teamCode].players = [];
+            });
+            
+            // Reset players array to the original list
+            players = [
+                { name: 'Virat Kohli', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+                { name: 'Rohit Sharma', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+                { name: 'Jasprit Bumrah', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+                { name: 'Hardik Pandya', role: 'All-Rounder', basePrice: 2.0, category: 'Star' },
+                { name: 'Ravindra Jadeja', role: 'All-Rounder', basePrice: 2.0, category: 'Star' },
+                { name: 'K.L. Rahul', role: 'Wicketkeeper', basePrice: 2.0, category: 'Star' },
+                { name: 'Rashid Khan', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+                { name: 'Suryakumar Yadav', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+                { name: 'Rishabh Pant', role: 'Wicketkeeper', basePrice: 2.0, category: 'Star' },
+                { name: 'Shubman Gill', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+                { name: 'Mohammed Shami', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+                { name: 'David Warner', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+                { name: 'Trent Boult', role: 'Bowler', basePrice: 2.0, category: 'Star' },
+                { name: 'Jos Buttler', role: 'Wicketkeeper', basePrice: 2.0, category: 'Star' },
+                { name: 'Faf du Plessis', role: 'Batsman', basePrice: 2.0, category: 'Star' },
+                { name: 'Yuzvendra Chahal', role: 'Bowler', basePrice: 1.0, category: 'Premium' },
+                { name: 'Dinesh Karthik', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+                { name: 'Axar Patel', role: 'All-Rounder', basePrice: 1.0, category: 'Premium' },
+                { name: 'Prithvi Shaw', role: 'Batsman', basePrice: 1.0, category: 'Premium' },
+                { name: 'Sanju Samson', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+                { name: 'Deepak Chahar', role: 'Bowler', basePrice: 1.0, category: 'Premium' },
+                { name: 'Moeen Ali', role: 'All-Rounder', basePrice: 1.0, category: 'Premium' },
+                { name: 'Quinton de Kock', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+                { name: 'Harshal Patel', role: 'Bowler', basePrice: 1.0, category: 'Premium' },
+                { name: 'Nicholas Pooran', role: 'Wicketkeeper', basePrice: 1.0, category: 'Premium' },
+            ];
+            players.sort(() => Math.random() - 0.5);
+
+            document.getElementById('current-player').style.display = 'none';
+            document.getElementById('squads-view').style.display = 'none';
+            document.getElementById('my-squad').style.display = 'none';
+            document.getElementById('players-remaining').textContent = '25';
+            document.getElementById('current-player-number').textContent = '0';
+            document.getElementById('player-team').value = '';
+            document.getElementById('start-btn').disabled = true;
+            document.getElementById('player-team').disabled = false;
+            
+            updateBudgetDisplay();
+        }
+
+        // Initial display update
+        updateBudgetDisplay();
+    </script>
+</body>
+</html> -->

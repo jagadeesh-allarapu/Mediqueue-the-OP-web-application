@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark - Premium Parking Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Company Info Section */
+        .company-info {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .company-info h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .company-info p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Locations Section */
+        .locations-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .locations-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .location-category {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border-left: 5px solid;
+        }
+
+        .location-category.malls { border-left-color: #e74c3c; }
+        .location-category.cinemas { border-left-color: #3498db; }
+        .location-category.theaters { border-left-color: #9b59b6; }
+        .location-category.shopping { border-left-color: #f39c12; }
+        .location-category.parks { border-left-color: #2ecc71; }
+
+        .location-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .location-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .location-list li {
+            padding: 0.5rem 0;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .location-list li:hover {
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* Booking Form Section */
+        .booking-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .booking-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-group select:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Available Spots Section */
+        .spots-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .spots-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .spots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .spot-box {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spot-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .spot-box:hover::before {
+            left: 100%;
+        }
+
+        .spot-box:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .spot-id {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .spot-floor {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .spot-status {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 2rem auto;
+            min-width: 200px;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .company-info h1 {
+                font-size: 2rem;
+            }
+
+            .locations-section h2,
+            .booking-section h2,
+            .spots-section h2 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .spots-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .company-info,
+        .locations-section,
+        .booking-section,
+        .spots-section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🚗 SmartPark</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#locations">Locations</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Company Info Section -->
+        <section class="company-info">
+            <h1>Welcome to SmartPark</h1>
+            <p>Your premier parking solution provider offering intelligent parking management across malls, cinemas, theaters, shopping centers, and parks. Experience seamless parking with real-time availability, smart reservations, and premium customer service.</p>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <h3>🎯 Smart Booking</h3>
+                    <p>Reserve your parking spot in advance and save time</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📱 Mobile App</h3>
+                    <p>Manage your parking on-the-go with our mobile app</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔒 Secure Parking</h3>
+                    <p>CCTV monitored and secure parking facilities</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💳 Easy Payment</h3>
+                    <p>Multiple payment options including digital wallets</p>
+                </div>
+
+
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Real-Time Analytics</h3>
+                    <p>Live parking data with intelligent traffic flow management</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🌐 Smart City Integration</h3>
+                    <p>Connected to city-wide traffic management for optimal routing</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Locations Section -->
+        <section class="locations-section">
+            <h2>Our Locations</h2>
+            <div class="location-grid">
+                <div class="location-category malls">
+                    <span class="category-icon">🏬</span>
+                    <h3>Shopping Malls</h3>
+                   
+                </div>
+
+                <div class="location-category cinemas">
+                    <span class="category-icon">🎬</span>
+                    <h3>Cinemas</h3>
+                    
+                </div>
+
+               
+                    
+                </div>
+
+                <div class="location-category shopping">
+                    <span class="category-icon">🛍️</span>
+                    <h3>Shopping Centers</h3>
+                    
+                </div>
+
+                <div class="location-category parks">
+                    <span class="category-icon">🌳</span>
+                    <h3>Parks & Recreation</h3>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form Section -->
+        <section class="booking-section">
+            <h2>Quick Parking Search</h2>
+            <form class="booking-form">
+                <div class="form-group">
+                    <label for="city">Select City</label>
+                    <select id="city" onchange="updateLocations()">
+                        <option value="">Choose your city</option>
+                        <option value="chennai">Chennai</option>
+                        <option value="bangalore">Bangalore</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="delhi">Delhi</option>
+                        <option value="hyderabad">Hyderabad</option>
+                        <option value="pune">Pune</option>
+                        <option value="kolkata">Kolkata</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" onchange="updateShops()" disabled>
+                        <option value="">Select category first</option>
+                        <option value="malls">🏬 Shopping Malls</option>
+                        <option value="theaters">🎭 Theaters</option>
+                        <option value="parks">🌳 Parks & Recreation</option>
+                        <option value="shopping">🛍️ Shopping Centers</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="shopName">Select Location</label>
+                    <select id="shopName" disabled>
+                        <option value="">Choose category first</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicleType">Vehicle Type</label>
+                    <select id="vehicleType">
+                        <option value="">Select vehicle type</option>
+                        <option value="car">🚗 Car</option>
+                        <option value="bike">🏍️ Motorcycle</option>
+                        <option value="bicycle">🚲 Bicycle</option>
+                        <option value="suv">🚙 SUV</option>
+                        <option value="truck">🚚 Truck</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">Duration</label>
+                    <select id="duration">
+                        <option value="">Select parking duration</option>
+                        <option value="1">1 Hour</option>
+                        <option value="2">2 Hours</option>
+                        <option value="4">4 Hours</option>
+                        <option value="8">8 Hours</option>
+                        <option value="12">12 Hours</option>
+                        <option value="24">24 Hours</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+
+                <button type="button" class="book-btn" onclick="searchParkingSpots()">🔍 Search Available Spots</button>
+            </form>
+        </section>
+
+        <!-- Available Spots Section -->
+        <section class="spots-section">
+            <h2>Available Parking Spots</h2>
+            <div class="spots-grid" id="spotsGrid">
+                <!-- Spots will be dynamically generated -->
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Sample parking spots data - 150 slots
+        const parkingSpots = [];
+        
+        // Generate 150 parking spots across 3 floors
+        function generateParkingSpots() {
+            const floors = [
+                { name: 'Floor 1', price: '₹50/hr', count: 50 },
+                { name: 'Floor 2', price: '₹40/hr', count: 50 },
+                { name: 'Floor 3', price: '₹30/hr', count: 50 }
+            ];
+            
+            floors.forEach((floor, floorIndex) => {
+                for (let i = 1; i <= floor.count; i++) {
+                    const spotNumber = i.toString().padStart(3, '0');
+                    parkingSpots.push({
+                        id: `F${floorIndex + 1}-${spotNumber}`,
+                        floor: floor.name,
+                        status: 'Available',
+                        price: floor.price
+                    });
+                }
+            });
+        }
+        
+        // Location data with categories and specific shops
+        const locationData = {
+            chennai: {
+                malls: ['Phoenix MarketCity', 'Express Avenue', 'VR Mall Chennai', 'Forum Vijaya Mall', 'Brookefields Mall'],
+                theaters: ['Music Academy', 'Bharatiya Vidya Bhavan', 'Russian Centre', 'TAG Center', 'Alliance Française'],
+                parks: ['Marina Beach', 'Semmozhi Poonga', 'Guindy National Park', 'Elliots Beach', 'Tholkappia Poonga'],
+                shopping: ['T. Nagar Complex', 'Pondy Bazaar', 'Spencer Plaza', 'Palladium Mall', 'Ampa Skywalk']
+            },
+            bangalore: {
+                malls: ['UB City Mall', 'Forum Mall', 'Garuda Mall', 'Mantri Square', 'Phoenix Mall Whitefield'],
+                theaters: ['Ranga Shankara', 'Jagriti Theatre', 'Alliance Française', 'Chowdiah Memorial Hall', 'Ravindra Kalakshetra'],
+                parks: ['Cubbon Park', 'Lalbagh Gardens', 'Bannerghatta National Park', 'Ulsoor Lake', 'Sankey Tank'],
+                shopping: ['Commercial Street', 'Brigade Road', 'Chickpet', 'Malleswaram Market', 'Gandhi Bazaar']
+            },
+            mumbai: {
+                malls: ['Phoenix Mills', 'Palladium Mall', 'Infiniti Mall', 'R City Mall', 'Oberoi Mall'],
+                theaters: ['Prithvi Theatre', 'NCPA', 'Experimental Theatre', 'Rangsharda', 'St. Andrews Auditorium'],
+                parks: ['Hanging Gardens', 'Shivaji Park', 'Sanjay Gandhi National Park', 'Marine Drive', 'Juhu Beach'],
+                shopping: ['Linking Road', 'Colaba Causeway', 'Crawford Market', 'Zaveri Bazaar', 'Hill Road']
+            },
+            delhi: {
+                malls: ['Select City Walk', 'DLF Mall', 'Pacific Mall', 'Ambience Mall', 'Unity One Mall'],
+                theaters: ['India Habitat Centre', 'Kamani Auditorium', 'LTG Auditorium', 'Siri Fort Auditorium', 'FICCI Auditorium'],
+                parks: ['India Gate', 'Lodhi Gardens', 'Central Park', 'Buddha Jayanti Park', 'Nehru Park'],
+                shopping: ['Connaught Place', 'Chandni Chowk', 'Karol Bagh', 'Lajpat Nagar', 'Sarojini Nagar']
+            },
+            hyderabad: {
+                malls: ['Forum Sujana Mall', 'GVK One', 'Inorbit Mall', 'City Center Mall', 'Manjeera Mall'],
+                theaters: ['Lamakaan', 'Ravindra Bharathi', 'Shilpakala Vedika', 'Tagore Theatre', 'Plaza Theatre'],
+                parks: ['Hussain Sagar Lake', 'KBR Park', 'Lumbini Park', 'NTR Gardens', 'Indira Park'],
+                shopping: ['Laad Bazaar', 'Begum Bazaar', 'Sultan Bazaar', 'Abids', 'Secunderabad Market']
+            },
+            pune: {
+                malls: ['Phoenix MarketCity', 'Westend Mall', 'Seasons Mall', 'Amanora Mall', 'Kumar Pacific Mall'],
+                theaters: ['Tilak Smarak Mandir', 'Balgandharva Rang Mandir', 'Sudarshan Rang Mandir', 'Yashwantrao Chavan Natyagruha', 'Bharat Natya Mandir'],
+                parks: ['Shaniwar Wada', 'Aga Khan Palace', 'Parvati Hill', 'Saras Baug', 'Empress Garden'],
+                shopping: ['FC Road', 'MG Road', 'Laxmi Road', 'JM Road', 'Connaught Road']
+            },
+            kolkata: {
+                malls: ['South City Mall', 'Quest Mall', 'City Centre', 'Acropolis Mall', 'Mani Square'],
+                theaters: ['Academy of Fine Arts', 'Rabindra Sadan', 'Nandan', 'Star Theatre', 'Minerva Theatre'],
+                parks: ['Victoria Memorial', 'Maidan', 'Eco Park', 'Central Park', 'Millennium Park'],
+                shopping: ['New Market', 'Gariahat Market', 'Hatibagan Market', 'Burrabazar', 'College Street']
+            }
+        };
+        
+        generateParkingSpots();
+
+        // Initialize spots display
+        function displayParkingSpots() {
+            const spotsGrid = document.getElementById('spotsGrid');
+            spotsGrid.innerHTML = '';
+
+            parkingSpots.forEach(spot => {
+                const spotElement = document.createElement('div');
+                spotElement.className = 'spot-box';
+                spotElement.innerHTML = `
+                    <div class="spot-id">${spot.id}</div>
+                    <div class="spot-floor">${spot.floor}</div>
+                    <div class="spot-status">${spot.status}</div>
+                    <div style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">${spot.price}</div>
+                `;
+                spotElement.onclick = () => selectSpot(spot);
+                spotsGrid.appendChild(spotElement);
+            });
+        }
+
+        function selectSpot(spot) {
+            alert(`You selected parking spot ${spot.id} on ${spot.floor}\nPrice: ${spot.price}\n\nClick OK to proceed with booking!`);
+        }
+
+        function updateLocations() {
+            const city = document.getElementById('city').value;
+            const categorySelect = document.getElementById('category');
+            const shopSelect = document.getElementById('shopName');
+            
+            if (city) {
+                // Enable category dropdown
+                categorySelect.disabled = false;
+                categorySelect.innerHTML = `
+                    <option value="">Select category</option>
+                    <option value="malls">🏬 Shopping Malls</option>
+                    <option value="theaters">🎭 Theaters</option>
+                    <option value="parks">🌳 Parks & Recreation</option>
+                    <option value="shopping">🛍️ Shopping Centers</option>
+                `;
+                
+                // Reset shop dropdown
+                shopSelect.disabled = true;
+                shopSelect.innerHTML = '<option value="">Choose category first</option>';
+            } else {
+                // Disable both dropdowns if no city selected
+                categorySelect.disabled = true;
+                shopSelect.disabled = true;
+                categorySelect.innerHTML = '<option value="">Select category first</option>';
+                shopSelect.innerHTML = '<option value="">Choose category first</option>';
+            }
+        }
+        
+        function updateShops() {
+            const city = document.getElementById('city').value;
+            const category = document.getElementById('category').value;
+            const shopSelect = document.getElementById('shopName');
+            
+            if (city && category && locationData[city] && locationData[city][category]) {
+                shopSelect.disabled = false;
+                shopSelect.innerHTML = '<option value="">Select location</option>';
+                
+                locationData[city][category].forEach(shop => {
+                    const option = document.createElement('option');
+                    option.value = shop;
+                    option.textContent = shop;
+                    shopSelect.appendChild(option);
+                });
+            } else {
+                shopSelect.disabled = true;
+                shopSelect.innerHTML = '<option value="">Choose category first</option>';
+            }
+        }
+
+        function searchParkingSpots() {
+            const city = document.getElementById('city').value;
+            const category = document.getElementById('category').value;
+            const shopName = document.getElementById('shopName').value;
+            const vehicleType = document.getElementById('vehicleType').value;
+            const duration = document.getElementById('duration').value;
+
+            if (!city || !category || !shopName || !vehicleType || !duration) {
+                alert('Please fill in all fields to search for parking spots.');
+                return;
+            }
+
+            // Simulate search with loading effect
+            const spotsGrid = document.getElementById('spotsGrid');
+            spotsGrid.innerHTML = `<div style="text-align: center; padding: 2rem; font-size: 1.2rem; color: #667eea;">
+                🔍 Searching for available spots at ${shopName}...
+            </div>`;
+
+            setTimeout(() => {
+                displayParkingSpots();
+                spotsGrid.scrollIntoView({ behavior: 'smooth' });
+                
+                // Show selected location info
+                const locationInfo = document.createElement('div');
+                locationInfo.style.cssText = `
+                    background: linear-gradient(135deg, #667eea, #764ba2);
+                    color: white;
+                    padding: 1rem;
+                    border-radius: 10px;
+                    margin-bottom: 2rem;
+                    text-align: center;
+                    font-weight: bold;
+                `;
+                locationInfo.innerHTML = `📍 Showing parking spots for: ${shopName} (${category}) - ${city}`;
+                
+                const spotsSection = document.querySelector('.spots-section');
+                const existingInfo = spotsSection.querySelector('.location-info');
+                if (existingInfo) {
+                    existingInfo.remove();
+                }
+                locationInfo.className = 'location-info';
+                spotsSection.insertBefore(locationInfo, spotsGrid);
+                
+                // Highlight the specific spot mentioned (F3-097)
+                setTimeout(() => {
+                    const spots = document.querySelectorAll('.spot-box');
+                    spots.forEach(spot => {
+                        if (spot.innerHTML.includes('F3-097')) {
+                            spot.style.animation = 'pulse 2s ease-in-out 3';
+                            spot.style.transform = 'scale(1.05)';
+                            spot.style.background = 'linear-gradient(135deg, #f39c12, #e67e22)';
+                        }
+                    });
+                }, 500);
+            }, 1500);
+        }
+
+        // Add CSS for pulse animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { 
+                    transform: scale(1.05); 
+                    box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7);
+                }
+                70% { 
+                    transform: scale(1.1); 
+                    box-shadow: 0 0 0 10px rgba(243, 156, 18, 0);
+                }
+                100% { 
+                    transform: scale(1.05); 
+                    box-shadow: 0 0 0 0 rgba(243, 156, 18, 0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize the page
+        displayParkingSpots();
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add location click functionality
+        document.querySelectorAll('.location-list li').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+                this.style.color = 'white';
+                this.style.borderRadius = '5px';
+                this.style.padding = '0.5rem 1rem';
+                this.style.transform = 'scale(1.05)';
+                
+                setTimeout(() => {
+                    this.style.background = '';
+                    this.style.color = '';
+                    this.style.transform = '';
+                }, 2000);
+                
+                alert(`Selected location: ${this.textContent}\nSearching for available parking spots...`);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MEDIQUEUE: SMART OP SCHEDULING AND TRACKING</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #f4faff;
+      min-height: 100vh;
+    }
+
+    nav {
+      background-color: #00BFFF; /* Light Blue */
+      padding: 15px 0;
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px;
+    }
+
+    nav .brand {
+      font-size: 1.8rem;
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style-type: none;
+      display: flex;
+    }
+
+    nav ul li {
+      margin-left: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: normal;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #90EE90; /* Light Green */
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin: 50px 0;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 5px solid #00BFFF; /* Light Blue */
+    }
+
+    .card h2 {
+      color: #00BFFF;
+      font-size: 1.8rem;
+    }
+
+    footer {
+      background-color: #00BFFF; /* Light Green */
+      color: #000;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .btn {
+      background-color: #00BFFF;
+      color: white;
+      padding: 10px 20px;
+      text-align: center;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #1E90FF;
+    }
+
+    .footer-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 50px;
+    }
+
+    .footer-cards .card {
+      width: calc(33.33% - 20px);
+      margin-bottom: 20px;
+    }
+
+    .footer-cards img {
+      width: 100px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    .footer-cards h3 {
+      font-size: 1.2rem;
+      color: #00BFFF;
+    }
+
+    .footer-cards p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .footer-cards .views {
+      font-size: 0.8rem;
+      color: #999;
+    }
+
+    .footer-cards a {
+      text-decoration: none;
+      color: #00BFFF;
+      font-weight: bold;
+    }
+
+    .footer-cards a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <div class="brand">MEDIQUEUE: SMART OP SCHEDULING AND TRACKING</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="SelectingHospital.html">Services</a></li>
+        <li><a href="#emergency">Emergency</a></li>
+        <li><a href="#book-appointment">Book Appointment</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section id="home">
+      <h1>Welcome to MEDIQUEUE</h1>
+      <p>Your Smart OP Scheduling and Tracking Solution. Book appointments, check emergency services, and access healthcare facilities at your convenience.</p>
+    </section>
+
+    <section id="services">
+      <div class="card">
+        <h2>Our Services</h2>
+        <p>We offer efficient and reliable scheduling for your outpatient appointments. Our platform integrates real-time tracking, helping you stay updated on wait times, doctor availability, and your appointment status.</p>
+      </div>
+    </section>
+
+    <section id="emergency">
+      <div class="card">
+        <h2>Emergency Services</h2>
+        <p>In case of an emergency, reach out to our dedicated emergency contact helpline for immediate assistance. We ensure a seamless and timely response in critical situations.</p>
+      </div>
+    </section>
+
+    <section id="book-appointment">
+      <div class="card">
+        <h2>Book Your Appointment</h2>
+        <p>Click below to book your outpatient appointment online with ease.</p>
+        <a href="book.html" class="btn">Book Appointment</a>
+      </div>
+    </section>
+
+    <section id="footer-cards">
+      <div class="footer-cards">
+        <!-- Example Card -->
+        <div class="card">
+          <a href="cardi.html">
+            <img src="heart-icon.png" alt="Heart Icon">
+            <h3>Cardiac Rehabilitation: Phases, Benefit and Exercises</h3>
+            <p>May 22, 2024</p>
+            <p class="views">4333 views</p>
+            <a href="#">View More</a>
+          </a>
+        </div>
+        <div class="card">
+            <a href="diabetes.html">
+            <img src="glucose-meter.png" alt="Glucose Meter Icon">
+            <h3>Treat Diabetes To Avoid Heart Surgery</h3>
+            <p>March 18, 2024</p>
+            <p class="views">2543 views</p>
+            <a href="#">View More</a>
+        </div>
+
+        
+        <div class="card">
+            <a href="article3.html">
+            <img src="brain-icon.png" alt="Brain Icon">
+            <h3>Hemorrhage: Types, Causes, Symptoms, Treatment and More</h3>
+            <p>February 16, 2024</p>
+            <p class="views">9504 views</p>
+            <a href="#">View More</a>
+        </div>
+
+        <div class="card">
+            <a href="article4.html">
+            <img src="pulse-icon.png" alt="Pulse Icon">
+            <h3>Understanding Heart Failure: Causes, Symptoms, and Treatment</h3>
+            <p>January 10, 2024</p>
+            <p class="views">1123 views</p>
+            <a href="#">View More</a>
+        </div>
+
+        
+        <div class="card">
+            <a href="article5.html">
+            <img src="ecg-icon.png" alt="ECG Icon">
+            <h3>How to Interpret an ECG: A Beginner's Guide</h3>
+            <p>December 5, 2023</p>
+            <p class="views">1856 views</p>
+            <a href="#">View More</a>
+        </div>
+
+     
+        <div class="card">
+            <a href="article6.html">
+            <img src="medication-icon.png" alt="Medication Icon">
+            <h3>New Advancements in Heart Disease Medication</h3>
+            <p>November 20, 2023</p>
+            <p class="views">6578 views</p>
+            <a href="#">View More</a>
+        </div>
+
+       
+        <div class="card">
+            <a href="article7.html">
+            <img src="heart-surgery-icon.png" alt="Heart Surgery Icon">
+            <h3>Minimally Invasive Heart Surgery: Benefits and Risks</h3>
+            <p>October 15, 2023</p>
+            <p class="views">8456 views</p>
+            <a href="#">View More</a>
+        </div>
+
+       
+        <div class="card">
+            <a href="article8.html">
+            <img src="diet-icon.png" alt="Diet Icon">
+            <h3>Heart-Healthy Diet Tips: What You Should Know</h3>
+            <p>September 30, 2023</p>
+            <p class="views">4123 views</p>
+            <a href="#">View More</a>
+        </div>
+
+       
+        <div class="card">
+            <a href="article9.html">
+            <img src="stress-icon.png" alt="Stress Icon">
+            <h3>Managing Stress for a Healthier Heart</h3>
+            <p>August 12, 2023</p>
+            <p class="views">1894 views</p>
+            <a href="#">View More</a>
+        </div>
+    </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 MEDIQUEUE. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
